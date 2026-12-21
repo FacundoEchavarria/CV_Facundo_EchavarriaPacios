@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facundo Echavarría Pacios · Desarrollador Full Stack</title>
+  <meta name="description" content="Desarrollador Full Stack de Tucumán, Argentina. Aplicaciones web y sistemas de gestión con TypeScript, React, Next.js, Node.js y SQL." />
+  <meta property="og:title" content="Facundo Echavarría Pacios · Desarrollador Full Stack" />
+  <meta property="og:description" content="Aplicaciones web y sistemas de gestión con TypeScript, React, Next.js, Node.js y SQL." />
+  <meta property="og:image" content="assets/foto.png" />
+  <meta name="theme-color" content="#0b0c0f" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0c0f'/><text x='50%' y='54%' font-family='Arial' font-weight='700' font-size='28' fill='%23c8f25d' text-anchor='middle' dominant-baseline='middle'>FE</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav__logo" aria-label="Inicio">FE<span>.</span></a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#educacion">Educación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm nav__cv" href="assets/CV-Facundo-Echavarria-Pacios.pdf" download>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+      CV
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__content">
+        <p class="hero__status reveal">
+          <span class="dot"></span> Disponible para nuevos proyectos
+        </p>
+        <h1 class="hero__title" aria-label="Facundo Echavarría Pacios">
+          <span class="line"><span class="split">Facundo</span></span>
+          <span class="line"><span class="split accent">Echavarría Pacios</span></span>
+        </h1>
+        <p class="hero__role reveal">
+          <span class="mono">&gt;</span> <span id="typed"></span><span class="caret">_</span>
+        </p>
+        <p class="hero__lead reveal">
+          Desarrollo aplicaciones web y sistemas de gestión con <strong>TypeScript, React, Next.js, Node.js y SQL</strong>.
+          Estudiante de la Tecnicatura Universitaria en Programación (UTN), con experiencia en un equipo remoto de EE.&nbsp;UU.
+        </p>
+        <div class="hero__ctas reveal">
+          <a href="#proyectos" class="btn btn--primary magnetic">
+            Ver proyectos
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+          </a>
+          <a href="#contacto" class="btn btn--ghost magnetic">Hablemos</a>
+        </div>
+        <ul class="hero__social reveal">
+          <li><a href="https://github.com/FacundoEchavarria" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a></li>
+          <li><a href="https://www.linkedin.com/in/facundo-echavarria-pacios-718089276/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" class="fill"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a></li>
+          <li><a href="mailto:facundoechavarriap@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="hero__visual reveal">
+        <div class="avatar" id="avatar">
+          <div class="avatar__ring"></div>
+          <img src="assets/foto.png" alt="Foto de Facundo Echavarría Pacios" width="358" height="358" />
+          <div class="chip chip--a">⚛ React · Next.js</div>
+          <div class="chip chip--b">{ } Node.js · AWS</div>
+          <div class="chip chip--c">📍 Tucumán, AR</div>
+        </div>
+      </div>
+
+      <a href="#sobre-mi" class="scroll-hint" aria-label="Bajar">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Supabase</span><span>React Native</span><span>Expo</span><span>Electron</span><span>Tailwind CSS</span><span>AWS</span><span>Vitest</span><span>Playwright</span><span>Claude Code</span><span>Git</span>
+        <span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Supabase</span><span>React Native</span><span>Expo</span><span>Electron</span><span>Tailwind CSS</span><span>AWS</span><span>Vitest</span><span>Playwright</span><span>Claude Code</span><span>Git</span>
+      </div>
+    </div>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section class="section" id="sobre-mi">
+      <header class="section__head reveal">
+        <span class="section__num">01</span>
+        <h2>Sobre mí</h2>
+      </header>
+      <div class="about">
+        <div class="about__text reveal">
+          <p class="big">
+            Soy desarrollador full stack de <em>San Miguel de Tucumán</em>. Me gusta construir
+            productos que resuelven problemas reales: desde la interfaz hasta la base de datos.
+          </p>
+          <p>
+            Trabajé en front-end y back-end para una empresa de EE.&nbsp;UU. en un equipo ágil y remoto,
+            y desarrollé sistemas de gestión completos —producción, inventario, ventas, facturación—
+            para negocios reales.
+          </p>
+          <p class="ai-note">
+            <span class="mono">CÓMO TRABAJO CON IA</span>
+            Uso agentes como <strong>Claude Code</strong> y <strong>Codex</strong> con método: planifico el trabajo en entregas chicas,
+            documento las reglas de negocio y las decisiones para que el agente tenga contexto, y valido cada cambio
+            con tests automáticos y CI antes de darlo por terminado.
+          </p>
+          <p>
+            Me destaco por el <strong>trabajo en equipo</strong>, la <strong>adaptabilidad</strong> y la <strong>escucha activa</strong>.
+          </p>
+        </div>
+        <ul class="stats">
+          <li class="stat reveal"><span class="stat__num" data-count="800">0</span><span class="stat__suffix">h</span><p>de formación full stack en Henry</p></li>
+          <li class="stat reveal"><span class="stat__num" data-count="7">0</span><span class="stat__suffix">+</span><p>proyectos web, Android y full stack</p></li>
+          <li class="stat reveal"><span class="stat__num" data-count="3">0</span><span class="stat__suffix"> apps</span><p>Android con APK propio: Hoja, Mi Compra y HabitQuest</p></li>
+          <li class="stat reveal"><span class="stat__num">EN</span><span class="stat__suffix">·ES</span><p>inglés fluido, español nativo</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA ============ -->
+    <section class="section" id="experiencia">
+      <header class="section__head reveal">
+        <span class="section__num">02</span>
+        <h2>Experiencia</h2>
+      </header>
+      <div class="timeline">
+        <article class="job reveal">
+          <div class="job__meta">
+            <span class="mono">OCT 2026 — ACTUALIDAD</span>
+            <span class="tag tag--live">En curso</span>
+            <span class="tag">Proyecto independiente · Tucumán</span>
+          </div>
+          <div class="job__body">
+            <h3>Desarrollador Full Stack <span class="at">@ Pinar del Timbó</span></h3>
+            <p>Diseño y desarrollo, como único desarrollador, el sistema de gestión de un emprendimiento avícola de unas 1400 gallinas ponedoras.</p>
+            <ul class="job__list">
+              <li>Relevé las reglas de negocio con el cliente y las convertí en un plan de <strong>entregas incrementales</strong>, cada una verificada por separado.</li>
+              <li>Construí el backoffice con <strong>React, TypeScript y Supabase</strong>: producción, inventario por ubicación, insumos, clientes, pedidos y reparto, usable desde la PC y el celular.</li>
+              <li>Implementé la seguridad en <strong>PostgreSQL</strong> con políticas por fila (RLS) y entornos separados de desarrollo y producción.</li>
+              <li>Automaticé la calidad con <strong>Vitest, Playwright y GitHub Actions</strong>, además de respaldos cifrados periódicos de la base.</li>
+            </ul>
+            <div class="pills">
+              <span>React</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span><span>Playwright</span><span>GitHub Actions</span><span>Cloudflare</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="job__meta">
+            <span class="mono">SEP 2024 — OCT 2024</span>
+            <span class="tag">Remoto · Virginia, EE.&nbsp;UU.</span>
+          </div>
+          <div class="job__body">
+            <h3>Desarrollador Full Stack Junior <span class="at">@ Bocancorp</span></h3>
+            <p>Participé en el desarrollo del blog corporativo, el dashboard y el sistema de login, trabajando tanto en el front-end como en el back-end.</p>
+            <ul class="job__list">
+              <li>Desarrollé interfaces responsivas con <strong>React, Next.js y Tailwind CSS</strong> para el blog y el panel de gestión.</li>
+              <li>Implementé el sistema de <strong>autenticación</strong> y la gestión del <strong>estado global</strong>.</li>
+              <li>Construí funcionalidades de back-end en <strong>Node.js sobre AWS</strong> con DynamoDB.</li>
+              <li>Incorporé herramientas de <strong>IA</strong> para acelerar el desarrollo, depurar errores y documentar código.</li>
+              <li>Trabajé en un equipo ágil (<strong>Scrum</strong>) de forma remota, con buenas prácticas de Git.</li>
+            </ul>
+            <div class="pills">
+              <span>React</span><span>Next.js</span><span>Tailwind</span><span>Node.js</span><span>AWS</span><span>DynamoDB</span><span>Scrum</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROYECTOS ============ -->
+    <section class="section" id="proyectos">
+      <header class="section__head reveal">
+        <span class="section__num">03</span>
+        <h2>Proyectos seleccionados</h2>
+      </header>
+
+      <div class="projects">
+        <!-- Destacado -->
+        <article class="project project--wide project--featured tilt reveal">
+          <div class="project__main">
+            <div class="project__top">
+              <span class="project__icon">🐔</span>
+              <span class="badges">
+                <span class="badge badge--accent">★ Proyecto principal</span>
+                <span class="badge badge--private">Código privado</span>
+              </span>
+            </div>
+            <h3>Pinar del Timbó</h3>
+            <p>Sistema de gestión avícola desarrollado por entregas: conecta producción, inventario por ubicación, pedidos, cobros y rendiciones de cadetería. Lo diseñé y desarrollé de punta a punta, con tests de extremo a extremo y CI.</p>
+            <div class="pills"><span>React</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span><span>Vitest</span><span>Playwright</span><span>Cloudflare</span></div>
+          </div>
+          <ul class="modules" aria-label="Módulos del sistema">
+            <li><span>01</span>Producción</li>
+            <li><span>02</span>Inventario por ubicación</li>
+            <li><span>03</span>Insumos</li>
+            <li><span>04</span>Clientes y pedidos</li>
+            <li><span>05</span>Reparto y cadetería</li>
+            <li><span>06</span>Acceso del administrador</li>
+          </ul>
+        </article>
+
+        <!-- Cartógrafo -->
+        <article class="project project--media tilt reveal">
+          <figure class="project__shot project__shot--map">
+            <img src="assets/projects/cartografo.jpg" alt="Cartógrafo: mapa fantasy generado con ríos, biomas, ciudades y reinos" loading="lazy" width="846" height="529" />
+          </figure>
+          <div class="project__body">
+            <div class="project__top">
+              <h3>Cartógrafo</h3>
+              <span class="badge badge--private">Código privado</span>
+            </div>
+            <p>Generador procedural de mundos fantasy que corre en el navegador: ruido Simplex propio, biomas, ríos y lagos, ciudades con nombres en cuatro culturas y reinos con fronteras. Escrito desde cero, sin librerías de ruido ni de mapas; exporta a PNG, SVG y JSON.</p>
+            <div class="pills"><span>TypeScript</span><span>Web Workers</span><span>Canvas</span><span>Vite</span><span>Vitest</span></div>
+          </div>
+        </article>
+
+        <!-- HabitQuest -->
+        <article class="project project--media tilt reveal">
+          <figure class="project__shot project__shot--phones">
+            <img src="assets/projects/habitquest-inicio-demo.png" alt="HabitQuest: pantalla de inicio con el héroe y el progreso del día" loading="lazy" width="412" height="915" />
+            <img src="assets/projects/habitquest-estadisticas.png" alt="HabitQuest: pantalla de estadísticas" loading="lazy" width="412" height="915" />
+          </figure>
+          <div class="project__body">
+            <div class="project__top">
+              <h3>HabitQuest</h3>
+              <span class="badge badge--private">Código privado</span>
+            </div>
+            <p>App Android de hábitos con progresión RPG: tu personaje sube de nivel con cada hábito cumplido. Funciona sin conexión, sin cuentas ni backend; todos los datos quedan en el dispositivo.</p>
+            <div class="pills"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>SQLite</span><span>Zustand</span></div>
+          </div>
+        </article>
+
+        <!-- Gestión comercial -->
+        <article class="project project--wide project--split tilt reveal">
+          <div class="project__main">
+            <div class="project__top">
+              <span class="project__icon">🧾</span>
+              <span class="badges">
+                <!-- Demo pausada en Vercel: reactivarla y descomentar este botón
+                <a class="badge badge--link badge--solid" href="https://segundo-parcial-gestion-comercial.vercel.app/login" target="_blank" rel="noopener">
+                  Demo en vivo
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg>
+                </a>
+                -->
+                <a class="badge badge--link" href="https://github.com/FacundoEchavarria/SegundoParcialProgramacion-Echavarria-Gonzalez-Ruiz" target="_blank" rel="noopener">
+                  Código
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg>
+                </a>
+              </span>
+            </div>
+            <h3>Gestión comercial</h3>
+            <p>Sistema desarrollado en equipo para administrar stock, ventas, facturación y cuentas corrientes, con permisos para administradores y vendedores y un tablero con las ventas del día, del mes y por forma de pago.</p>
+            <div class="pills"><span>Next.js</span><span>TypeScript</span><span>Drizzle ORM</span><span>Turso (SQLite)</span><span>Zod</span><span>Chart.js</span></div>
+          </div>
+          <figure class="project__screen">
+            <img src="assets/projects/gestion-comercial.jpg" alt="Gestión comercial: tablero de inicio con ventas del día, del mes, saldo en cuenta corriente y gráficos" loading="lazy" width="2560" height="1600" />
+          </figure>
+        </article>
+
+        <!-- JusticIA -->
+        <article class="project project--wide project--featured project--reverse tilt reveal">
+          <div class="project__main">
+            <div class="project__top">
+              <span class="project__icon">⚖️</span>
+              <span class="badges">
+                <span class="badge">Trabajo final · equipo de 3</span>
+                <span class="badge badge--private">Código privado</span>
+              </span>
+            </div>
+            <h3>JusticIA</h3>
+            <p>Plataforma para abogados laboralistas de Tucumán: permite investigar sentencias con fuentes verificables y calcular liquidaciones explicables, con historial de resultados. Los importes los calcula un motor determinista en el backend.</p>
+            <div class="pills"><span>React</span><span>Express</span><span>PostgreSQL + pgvector</span><span>OpenAI</span><span>Mercado Pago</span></div>
+          </div>
+          <ul class="modules" aria-label="Funcionalidades de JusticIA">
+            <li><span>01</span>Búsqueda de jurisprudencia con fuentes</li>
+            <li><span>02</span>Calculadora de liquidaciones</li>
+            <li><span>03</span>Historial de resultados</li>
+            <li><span>04</span>Suscripciones con Mercado Pago</li>
+            <li><span>05</span>Acceso separado por estudio</li>
+          </ul>
+        </article>
+      </div>
+          <h3>Gestión comercial</h3>
+          <p>Sistema desarrollado en equipo para administrar stock, ventas, facturación y cuentas corrientes, con permisos para administradores y vendedores.</p>
+          <div class="pills"><span>Next.js</span><span>TypeScript</span><span>Drizzle ORM</span><span>Turso (SQLite)</span><span>Zod</span></div>
+        </article>
+      </div>
+
+      <!-- Otros proyectos -->
+      <h3 class="others__title reveal"><span class="mono">+</span> Otros proyectos</h3>
+      <ul class="others">
+        <li class="other reveal">
+          <span class="other__icon">📄</span>
+          <div class="other__info">
+            <h4>Hoja</h4>
+            <p>Lector web y Android de PDF, Word, Excel y Markdown que procesa los documentos en el dispositivo, sin subirlos a un servidor.</p>
+            <div class="pills pills--sm"><span>JavaScript</span><span>PDF.js</span><span>IndexedDB</span><span>Android</span></div>
+          </div>
+          <div class="other__links">
+            <a class="badge badge--link" href="https://github.com/FacundoEchavarria/Lector-documentos/blob/main/releases/README.md" target="_blank" rel="noopener">APK</a>
+            <a class="badge badge--link" href="https://github.com/FacundoEchavarria/Lector-documentos" target="_blank" rel="noopener">Código</a>
+          </div>
+        </li>
+        <li class="other reveal">
+          <span class="other__icon">🛒</span>
+          <div class="other__info">
+            <h4>Mi Compra</h4>
+            <p>Lista de compras con catálogo reutilizable, modo súper e historial. Funciona sin conexión y sincroniza la lista entre los celulares de la familia.</p>
+            <div class="pills pills--sm"><span>JavaScript</span><span>Firebase</span><span>Firestore</span><span>Android</span></div>
+          </div>
+          <div class="other__links">
+            <a class="badge badge--link" href="https://github.com/FacundoEchavarria/listaDeCompras" target="_blank" rel="noopener">Código</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ HABILIDADES ============ -->
+    <section class="section" id="habilidades">
+      <header class="section__head reveal">
+        <span class="section__num">04</span>
+        <h2>Habilidades</h2>
+      </header>
+      <div class="skills">
+        <div class="skill-group reveal">
+          <h3><span class="mono">01</span> Frontend</h3>
+          <ul><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Redux</li><li>Tailwind CSS</li><li>Vite</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3><span class="mono">02</span> Backend y datos</h3>
+          <ul><li>Node.js</li><li>Express</li><li>C#</li><li>SQL / PostgreSQL</li><li>Supabase</li><li>Firebase</li><li>Turso</li><li>Drizzle ORM</li><li>Zod</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3><span class="mono">03</span> Mobile y escritorio</h3>
+          <ul><li>React Native</li><li>Expo</li><li>Electron</li><li>Android (APK)</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3><span class="mono">04</span> Testing y calidad</h3>
+          <ul><li>Vitest</li><li>Playwright</li><li>Testing Library</li><li>ESLint</li><li>GitHub Actions (CI)</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3><span class="mono">05</span> Cloud y herramientas</h3>
+          <ul><li>AWS</li><li>DynamoDB</li><li>Vercel</li><li>Cloudflare</li><li>Git</li><li>Scrum</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3><span class="mono">06</span> Inteligencia artificial</h3>
+          <ul><li>Claude Code</li><li>Codex</li><li>Antigravity</li><li>OpenAI API</li><li>Desarrollo asistido por IA</li><li>Prompt engineering</li></ul>
+        </div>
+      </div>
+      <p class="langs reveal"><span class="mono">IDIOMAS</span> Español nativo <span class="langs__sep">·</span> Inglés fluido</p>
+    </section>
+
+    <!-- ============ EDUCACIÓN ============ -->
+    <section class="section" id="educacion">
+      <header class="section__head reveal">
+        <span class="section__num">05</span>
+        <h2>Educación</h2>
+      </header>
+      <ol class="edu">
+        <li class="edu__item reveal">
+          <span class="mono">FEB 2025 — ACTUALIDAD</span>
+          <div>
+            <h3>Tecnicatura Universitaria en Programación</h3>
+            <p class="muted">Universidad Tecnológica Nacional (UTN)</p>
+            <p>Desarrollo de software, algoritmos, bases de datos, estructuras de datos y arquitectura de sistemas.</p>
+          </div>
+          <span class="tag tag--live">En curso</span>
+        </li>
+        <li class="edu__item reveal">
+          <span class="mono">2024</span>
+          <div>
+            <h3>Desarrollo Web Full Stack</h3>
+            <p class="muted">Henry Bootcamp · 800 horas de formación teórico-práctica</p>
+          </div>
+        </li>
+        <li class="edu__item reveal">
+          <span class="mono">2020 — 2022</span>
+          <div>
+            <h3>Ingeniería en Sistemas <span class="muted">(dos años cursados)</span></h3>
+            <p class="muted">Universidad Tecnológica de Tucumán</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="section contact" id="contacto">
+      <div class="contact__inner reveal">
+        <span class="section__num">06 · Contacto</span>
+        <h2 class="contact__title">¿Tenés un proyecto<br />o una vacante? <span class="accent">Hablemos.</span></h2>
+        <p class="contact__lead">Escribime por mail, LinkedIn o WhatsApp.</p>
+
+        <button class="email-copy magnetic" id="emailCopy" data-email="facundoechavarriap@gmail.com">
+          <span class="email-copy__text">facundoechavarriap@gmail.com</span>
+          <span class="email-copy__hint" id="emailHint">Copiar</span>
+        </button>
+
+        <div class="contact__links">
+          <a href="https://www.linkedin.com/in/facundo-echavarria-pacios-718089276/" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn</a>
+          <a href="https://github.com/FacundoEchavarria" target="_blank" rel="noopener" class="btn btn--ghost">GitHub</a>
+          <a href="https://wa.me/5493813035352" target="_blank" rel="noopener" class="btn btn--ghost">WhatsApp · +54 381 3035352</a>
+          <a href="assets/CV-Facundo-Echavarria-Pacios.pdf" download class="btn btn--primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            Descargar CV
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Facundo Echavarría Pacios</span>
+    <span class="mono">San Miguel de Tucumán, Argentina</span>
+    <a href="#inicio" class="footer__top">Volver arriba ↑</a>
+  </footer>
+
+  <script src="script.js?v=8"></script>
+</body>
+</html>
