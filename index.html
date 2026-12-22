@@ -26,12 +26,11 @@
       if (!e.target.tagName || e.target.tagName === "SCRIPT") document.documentElement.classList.remove("js");
     }, true);
   </script>
-  <link rel="stylesheet" href="texturas.css?v=40" />
-  <link rel="stylesheet" href="styles.css?v=40" />
+  <link rel="stylesheet" href="texturas.css?v=41" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body>
   <div class="progress" id="progress" aria-hidden="true"></div>
-  <div class="glow" id="glow" aria-hidden="true"><i></i><i></i></div>
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a href="#inicio" class="nav__logo" aria-label="Inicio">FE<span>.</span></a>
@@ -57,7 +56,7 @@
 
   <main>
     <!-- ============ INICIO ============ -->
-    <section class="hero tone tone--grain" id="inicio">
+    <section class="hero tone" id="inicio">
       <div class="hero__stage">
         <img class="hero__photo" id="photo" src="assets/foto.webp" alt="Foto de Facundo Echavarría Pacios" width="1000" height="1123" fetchpriority="high" decoding="async" />
         <h1 class="hero__title" aria-label="Facundo Echavarría Pacios">
@@ -75,11 +74,11 @@
         </div>
         <div class="hero__actions">
           <div class="hero__ctas">
-            <a href="#proyectos" class="btn btn--primary magnetic">
+            <a href="#proyectos" class="btn btn--primary">
               Ver proyectos
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
             </a>
-            <a href="#contacto" class="btn btn--ghost magnetic">Hablemos</a>
+            <a href="#contacto" class="btn btn--ghost">Hablemos</a>
           </div>
           <ul class="hero__social">
             <li><a href="https://github.com/FacundoEchavarria" target="_blank" rel="noopener" aria-label="GitHub">
@@ -108,9 +107,9 @@
     </div>
 
     <!-- ============ SOBRE MÍ ============ -->
-    <section class="section about tone tone--teal" id="sobre-mi">
+    <section class="section about tone" id="sobre-mi">
       <h2>Sobre mí</h2>
-      <p class="statement" id="statement">Soy desarrollador full stack de <em>San Miguel de Tucumán</em>. Hoy construyo, de la interfaz a la base de datos, el sistema de gestión de una granja de unas 1400 gallinas.</p>
+      <p class="statement">Soy desarrollador full stack de <em>San Miguel de Tucumán</em>. Hoy construyo, de la interfaz a la base de datos, el sistema de gestión de una granja de unas 1400 gallinas.</p>
       <div class="about__grid">
         <ul class="facts">
           <li><strong>800 h</strong> de formación full stack en Henry</li>
@@ -129,9 +128,9 @@
     </section>
 
     <!-- ============ EXPERIENCIA ============ -->
-    <section class="section xp tone tone--blue" id="experiencia">
+    <section class="section xp tone tone--soft" id="experiencia">
       <h2>Experiencia</h2>
-      <div class="xp__track" id="xpTrack">
+      <div class="xp__track">
           <article class="job">
             <div class="job__meta"><p class="date">Oct 2026 – actualidad</p><p>Proyecto independiente, Tucumán</p></div>
             <div class="job__body">
@@ -163,7 +162,7 @@
     </section>
 
     <!-- ============ PROYECTOS ============ -->
-    <section class="section projects tone tone--grain" id="proyectos">
+    <section class="section projects tone" id="proyectos">
       <h2>Proyectos seleccionados</h2>
       <div class="stack" id="stack">
         <article class="panel panel--pinar">
@@ -273,7 +272,7 @@
     </section>
 
     <!-- ============ CÓMO TRABAJO CON IA ============ -->
-    <section class="section tone tone--indigo" id="como-trabajo">
+    <section class="section tone tone--soft" id="como-trabajo">
       <h2>Cómo trabajo con agentes de IA</h2>
       <p class="method__intro">Trabajo con agentes como <strong>Claude Code</strong> y <strong>Codex</strong> en tres pasos.</p>
       <ol class="method" id="method">
@@ -293,7 +292,7 @@
     </section>
 
     <!-- ============ HABILIDADES ============ -->
-    <section class="section tone tone--slate" id="habilidades">
+    <section class="section tone" id="habilidades">
       <h2>Habilidades</h2>
       <p class="section__note">En claro, lo que usé en los trabajos y proyectos de esta página. En gris, lo que también conozco.</p>
       <dl class="skills">
@@ -308,7 +307,7 @@
     </section>
 
     <!-- ============ EDUCACIÓN ============ -->
-    <section class="section tone tone--forest edu-section" id="educacion">
+    <section class="section tone tone--green edu-section" id="educacion">
       <h2>Educación</h2>
       <ol class="edu" id="edu">
         <li>
@@ -336,7 +335,7 @@
         <h2 class="contact__title"><span class="l">¿Tenés un proyecto</span> <span class="l">o una vacante?</span> <span class="l">Hablemos.</span></h2>
         <div class="contact__row">
           <div class="email">
-            <a class="email__write magnetic" href="mailto:facundoechavarriap@gmail.com">
+            <a class="email__write" href="mailto:facundoechavarriap@gmail.com">
               <span class="email__address">facundoechavarriap@gmail.com</span>
               <span class="email__chip">Escribime</span>
             </a>
@@ -359,6 +358,6 @@
     <a href="#inicio" class="footer__top">Volver arriba</a>
   </footer>
 
-  <script src="script.js?v=40"></script>
+  <script src="script.js?v=41"></script>
 </body>
 </html>
