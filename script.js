@@ -26,7 +26,7 @@
   };
   const ease = (dt, speed) => 1 - Math.exp(-dt * speed);
 
-  /* ---------- Texto partido en letras (nombre y títulos) ---------- */
+  /* ---------- Texto partido en letras (el nombre) ---------- */
   const splitChars = (el, start = 0) => {
     let i = start;
     const words = el.textContent.trim().split(/\s+/);
@@ -47,14 +47,6 @@
   };
   let count = 0;
   $$(".split").forEach((el) => (count = splitChars(el, count)));
-  if (!calm) {
-    $$("h2").forEach((h) => {
-      h.setAttribute("aria-label", h.textContent);
-      const lines = h.querySelectorAll(".l");
-      let n = 0;
-      (lines.length ? lines : [h]).forEach((line) => (n = splitChars(line, n)));
-    });
-  }
   setTimeout(() => document.body.classList.add("is-loaded"), 60);
 
   /* ---------- Aparición al bajar, escalonada entre hermanos ---------- */
@@ -65,10 +57,11 @@
       seen.unobserve(e.target);
     });
   }, { rootMargin: "0px 0px -10% 0px" });
-  $$(".reveal, .row, h2").forEach((el) => seen.observe(el));
+  $$(".reveal, .row").forEach((el) => seen.observe(el));
 
   /* ---------- Pausa ----------
-     Un mismo estado frena todo lo que se mueve solo: el rol, el carrusel y el recorrido de Pinar. */
+     Un mismo estado frena todo: lo que se mueve solo, lo que acompaña al scroll y lo que sigue al mouse.
+     La página queda como con "reducir movimiento" (ver .is-still en styles.css). */
   let still = false;
   try { still = !calm && sessionStorage.getItem("still") === "1"; } catch {} // se recuerda al cambiar de idioma
   const onStill = [];
@@ -115,23 +108,6 @@
     });
   }
 
-  /* ---------- Frase que se enciende palabra por palabra ---------- */
-  const statement = $("#statement");
-  const words = [];
-  const walk = document.createTreeWalker(statement, NodeFilter.SHOW_TEXT);
-  const texts = [];
-  while (walk.nextNode()) texts.push(walk.currentNode);
-  texts.forEach((node) => {
-    node.replaceWith(...node.textContent.split(/(\s+)/).map((part) => {
-      if (!part.trim()) return part;
-      const w = document.createElement("span");
-      w.className = "w";
-      w.textContent = part;
-      words.push(w);
-      return w;
-    }));
-  });
-
   /* ---------- Todo lo que depende del scroll ----------
      El scroll solo fija el destino; cada valor llega con inercia. */
   const scrubs = new Map();
@@ -159,33 +135,35 @@
   const nav = $("#nav");
   const progress = $("#progress");
   const photo = $("#photo");
-  const track = $("#xpTrack");
-  const jobs = $$(".job");
   const edu = $("#edu");
   const method = $("#method");
   const steps = [...method.children];
   const contact = $("#contacto");
   const panels = $$(".panel").map((el) => ({ el, card: el.firstElementChild }));
-  const lightWords = (lit) => words.forEach((w, i) => set(w, "--o", (0.2 + 0.8 * clamp((lit - i) / 5)).toFixed(3)));
+
+  // Sin movimiento, cada pieza queda en su estado final: los valores por defecto de styles.css
+  let resting = false;
+  const rest = () => {
+    if (resting) return;
+    resting = true;
+    settled = false;
+    scrubs.clear();
+    progress.style.transform = "";
+    photo.style.removeProperty("--sy");
+    panels.forEach(({ card }) => ["--v", "--c"].forEach((name) => card.style.removeProperty(name)));
+    [edu, contact, ...steps].forEach((el) => el.style.removeProperty("--p"));
+    steps.forEach((li) => li.classList.add("is-on"));
+  };
 
   const update = () => {
     const vh = innerHeight;
     const y = scrollY;
     nav.classList.toggle("is-scrolled", y > 30);
-    if (calm) return;
+    if (calm || still) { rest(); return; }
+    resting = false;
     const top = (el) => el.getBoundingClientRect().top;
     scrub("progress", y / Math.max(1, document.documentElement.scrollHeight - vh), (v) => (progress.style.transform = `scaleX(${v})`));
     scrub("photo", Math.min(y, vh) * 0.05, (v) => set(photo, "--sy", `${v.toFixed(2)}px`), 0.1);
-
-    const st = statement.getBoundingClientRect();
-    scrub("words", clamp((vh * 0.88 - st.top) / (vh * 0.42 + st.height * 0.5)) * (words.length + 5), lightWords, 0.02);
-
-    const tr = track.getBoundingClientRect();
-    scrub("track", clamp((vh * 0.62 - tr.top) / tr.height), (v) => {
-      set(track, "--p", v.toFixed(4));
-      // Cada punto se enciende cuando la línea lo toca, no antes
-      jobs.forEach((j) => j.classList.toggle("is-on", v > 0 && v * track.offsetHeight >= j.offsetTop));
-    });
 
     const tops = panels.map((p) => top(p.el));
     panels.forEach((p, i) => {
@@ -322,53 +300,33 @@
   }, { passive: true });
   addEventListener("resize", update);
   addEventListener("load", update);
+  onStill.push(update);
   update();
 
-  /* ---------- Mouse ---------- */
+  /* ---------- La foto y el nombre acompañan apenas al mouse ---------- */
   if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    /* Brillo verde: un foco que sigue al mouse y un halo más grande que llega después */
-    const glow = $("#glow");
-    const [halo, spot] = glow.children;
     const hero = $(".hero");
-    const to = { x: 0, y: 0 }, a = { x: 0, y: 0 }, b = { x: 0, y: 0 }, h = { x: 0, y: 0 };
-    let awake = false;
-    const follow = (p, q, k) => { p.x += (q.x - p.x) * k; p.y += (q.y - p.y) * k; };
-    const place = (el, p) => (el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`);
-    const moveGlow = (dt) => {
-      follow(a, to, ease(dt, 7));
-      follow(b, a, ease(dt, 3));
-      place(spot, a);
-      place(halo, b);
-      const aim = { x: (to.x / innerWidth) * 2 - 1, y: (to.y / innerHeight) * 2 - 1 };
-      follow(h, aim, ease(dt, 4));
-      if (scrollY < innerHeight) {
-        set(hero, "--px", h.x.toFixed(3));
-        set(hero, "--py", h.y.toFixed(3));
-      }
-      return Math.hypot(to.x - b.x, to.y - b.y) > 0.4 || Math.hypot(aim.x - h.x, aim.y - h.y) > 0.002;
+    const aim = { x: 0, y: 0 }, at = { x: 0, y: 0 };
+    const lean = (dt) => {
+      const k = ease(dt, 4);
+      at.x += (aim.x - at.x) * k;
+      at.y += (aim.y - at.y) * k;
+      set(hero, "--px", at.x.toFixed(3));
+      set(hero, "--py", at.y.toFixed(3));
+      return Math.hypot(aim.x - at.x, aim.y - at.y) > 0.002;
     };
     addEventListener("pointermove", (e) => {
-      to.x = e.clientX;
-      to.y = e.clientY;
-      if (!awake) { // aparece donde está el mouse, no viene desde una esquina
-        awake = true;
-        Object.assign(a, to);
-        Object.assign(b, to);
-        glow.classList.add("is-on");
-      }
-      wake(moveGlow);
+      if (still || scrollY >= innerHeight) return;
+      aim.x = (e.clientX / innerWidth) * 2 - 1;
+      aim.y = (e.clientY / innerHeight) * 2 - 1;
+      wake(lean);
     }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", () => { awake = false; glow.classList.remove("is-on"); });
-
-    $$(".magnetic").forEach((el) => {
-      const reach = el.offsetWidth > 260 ? 8 : 14;
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = clamp((e.clientX - r.left) / r.width) - 0.5;
-        const y = clamp((e.clientY - r.top) / r.height) - 0.5;
-        el.style.transform = `translate(${x * reach}px, ${y * reach * 0.7}px)`;
-      });
-      el.addEventListener("pointerleave", () => (el.style.transform = ""));
+    onStill.push(() => {
+      if (!still) return;
+      tasks.delete(lean);
+      aim.x = aim.y = at.x = at.y = 0;
+      set(hero, "--px", 0);
+      set(hero, "--py", 0);
     });
   }
 
