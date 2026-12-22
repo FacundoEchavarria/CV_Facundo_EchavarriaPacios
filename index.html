@@ -19,9 +19,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="texturas.css?v=38" />
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <script>
+    // La clase "js" esconde lo que después aparece animado. Si script.js no carga o se rompe, se quita y todo queda visible.
+    document.documentElement.classList.add("js");
+    addEventListener("error", (e) => {
+      if (!e.target.tagName || e.target.tagName === "SCRIPT") document.documentElement.classList.remove("js");
+    }, true);
+  </script>
+  <link rel="stylesheet" href="texturas.css?v=39" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 </head>
 <body>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -88,6 +94,7 @@
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             </a></li>
           </ul>
+          <button class="motion" type="button" data-motion aria-label="Pausar animaciones" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="motion__pause" d="M9 6v12M15 6v12"/><path class="motion__play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
           <p class="hero__status">Tucumán, Argentina. Disponible para nuevos proyectos.</p>
         </div>
       </div>
@@ -99,6 +106,7 @@
       <div class="ribbon__row" data-dir="-1"><div class="ribbon__set"><span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>React Native</span><span>Tailwind CSS</span><span>Express</span><span>Electron</span><span>Redux</span><span>Expo</span></div></div>
       <div class="ribbon__row" data-dir="1"><div class="ribbon__set"><span>PostgreSQL</span><span>Supabase</span><span>Playwright</span><span>AWS</span><span>Claude Code</span><span>Firebase</span><span>GitHub Actions</span><span>Vitest</span><span>Cloudflare</span><span>Drizzle ORM</span></div></div>
     </div>
+    <button class="motion motion--band" type="button" data-motion aria-label="Pausar animaciones" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="motion__pause" d="M9 6v12M15 6v12"/><path class="motion__play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
     </div>
 
     <!-- ============ SOBRE MÍ ============ -->
@@ -348,6 +356,6 @@
     <a href="#inicio" class="footer__top">Volver arriba</a>
   </footer>
 
-  <script src="script.js?v=38"></script>
+  <script src="script.js?v=39"></script>
 </body>
 </html>

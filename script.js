@@ -5,8 +5,8 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const text = document.documentElement.lang === "en"
-    ? { open: "Open menu", close: "Close menu", copied: "Copied!" }
-    : { open: "Abrir menú", close: "Cerrar menú", copied: "¡Copiado!" };
+    ? { open: "Open menu", close: "Close menu", copied: "Copied!", pause: "Pause animations", play: "Resume animations" }
+    : { open: "Abrir menú", close: "Cerrar menú", copied: "¡Copiado!", pause: "Pausar animaciones", play: "Reanudar animaciones" };
 
   const set = (el, name, value) => el.style.setProperty(name, value);
 
@@ -79,12 +79,26 @@
   }, { rootMargin: "0px 0px -10% 0px" });
   $$(".reveal, h2").forEach((el) => seen.observe(el));
 
+  /* ---------- Pausa ----------
+     Un mismo estado frena todo lo que se mueve solo: el rol, el carrusel y el recorrido de Pinar. */
+  let still = false;
+  const onStill = [];
+  if (!calm) $$("[data-motion]").forEach((btn, _, all) => {
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      still = !still;
+      document.documentElement.classList.toggle("is-still", still);
+      all.forEach((b) => b.setAttribute("aria-label", still ? text.play : text.pause));
+      onStill.forEach((fn) => fn());
+    });
+  });
+
   /* ---------- Rol que se escribe solo ---------- */
   const typed = $("#typed");
   if (!calm) {
     const roles = typed.dataset.roles.split("|");
     const line = typed.parentElement;
-    let r = 0, n = roles[0].length, dir = -1;
+    let r = 0, n = roles[0].length, dir = -1, timer = 0;
     const tick = () => {
       line.classList.add("is-typing");
       n += dir;
@@ -94,9 +108,17 @@
       if (dir > 0 && roles[r][n - 1] === " ") wait += 60;
       if (dir > 0 && n === roles[r].length) { dir = -1; wait = 2800; line.classList.remove("is-typing"); }
       else if (n === 0) { dir = 1; r = (r + 1) % roles.length; wait = 380; }
-      setTimeout(tick, wait);
+      timer = setTimeout(tick, wait);
     };
-    setTimeout(tick, 3200);
+    timer = setTimeout(tick, 3200);
+    onStill.push(() => {
+      clearTimeout(timer);
+      if (!still) { timer = setTimeout(tick, 1200); return; }
+      typed.textContent = roles[r]; // queda el rol completo, no a medio escribir
+      n = roles[r].length;
+      dir = -1;
+      line.classList.remove("is-typing");
+    });
   }
 
   /* ---------- Frase que se enciende palabra por palabra ---------- */
@@ -206,11 +228,11 @@
     const wrap = (r) => { r.x = ((r.x % r.width) - r.width) % r.width; };
     let visible = false, heading = 1;
     spinRibbon = (dt) => {
-      push *= Math.exp(-dt * 3.2);
+      push = still ? 0 : push * Math.exp(-dt * 3.2);
       if (Math.abs(push) > 40) heading = Math.sign(push);
       rows.forEach((r) => {
         if (!r.drag) {
-          const cruise = r.dir * heading * (mouse.over ? 9 : 42);
+          const cruise = still ? 0 : r.dir * heading * (mouse.over ? 9 : 42);
           r.v += (cruise + r.dir * push - r.v) * ease(dt, r.free ? 1.8 : 4);
           if (Math.abs(r.v) < 60) r.free = false;
           r.x += r.v * dt;
@@ -271,6 +293,30 @@
     ribbon.addEventListener("pointerup", drop);
     ribbon.addEventListener("pointercancel", drop);
   }
+
+  /* ---------- Recorrido de Pinar: una pasada cada vez que entra en pantalla ---------- */
+  if (!calm) new IntersectionObserver(([e]) => {
+    if (e.intersectionRatio >= 0.6) e.target.classList.add("is-playing");
+    else if (!e.isIntersecting) e.target.classList.remove("is-playing");
+  }, { threshold: [0, 0.6] }).observe($(".flow"));
+
+  /* ---------- Foco en las tarjetas apiladas ----------
+     Una tarjeta pegada arriba ya cuenta como visible para el navegador aunque otra la tape:
+     al llegar con el teclado hay que volver a donde se la ve entera. */
+  const stack = $("#stack");
+  stack.addEventListener("focusin", (e) => {
+    if (!e.target.matches(":focus-visible")) return;
+    requestAnimationFrame(() => {
+      const i = panels.findIndex((p) => p.el.contains(e.target));
+      const next = panels[i + 1]?.el;
+      const style = getComputedStyle(panels[i].el);
+      if (!next || style.position !== "sticky") return;
+      if (next.getBoundingClientRect().top >= e.target.getBoundingClientRect().bottom + 8) return;
+      const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
+      const before = panels.slice(0, i).reduce((sum, p) => sum + p.el.offsetHeight + gap, 0);
+      scrollTo({ top: scrollY + stack.getBoundingClientRect().top + before - parseFloat(style.top), behavior: "instant" });
+    });
+  });
 
   let queued = false, lastY = scrollY;
   addEventListener("scroll", () => {
