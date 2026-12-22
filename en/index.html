@@ -27,8 +27,8 @@
       if (!e.target.tagName || e.target.tagName === "SCRIPT") document.documentElement.classList.remove("js");
     }, true);
   </script>
-  <link rel="stylesheet" href="../texturas.css?v=39" />
-  <link rel="stylesheet" href="../styles.css?v=39" />
+  <link rel="stylesheet" href="../texturas.css?v=40" />
+  <link rel="stylesheet" href="../styles.css?v=40" />
 </head>
 <body>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -41,8 +41,6 @@
       <a href="#experiencia">Experience</a>
       <a href="#proyectos">Projects</a>
       <a href="#como-trabajo">How I work</a>
-      <a href="#habilidades">Skills</a>
-      <a href="#educacion">Education</a>
       <a href="#contacto">Contact</a>
     </nav>
     <a class="btn btn--sm nav__lang" id="langLink" href="../index.html" hreflang="es" lang="es" aria-label="Español, versión en español (ES)">
@@ -69,14 +67,14 @@
         </h1>
       </div>
       <div class="hero__info">
-        <div class="enter">
-          <p class="hero__role"><span class="sr-only">Full Stack Developer</span><span aria-hidden="true"><span id="typed" data-roles="Full Stack Developer|React, Next.js and TypeScript|Node.js, AWS and SQL|Custom business software">Full Stack Developer</span><span class="caret"></span></span></p>
+        <div>
+          <p class="hero__role"><span class="sr-only">Full Stack Developer</span><span aria-hidden="true"><span id="typed" data-roles="Full Stack Developer|Custom business software|Web and Android apps">Full Stack Developer</span><span class="caret"></span></span></p>
           <p class="hero__lead">
             I build web applications and business management systems with <strong>TypeScript, React, Next.js, Node.js and SQL</strong>.
             Programming student at Universidad Tecnológica Nacional (UTN), with experience on a remote US&nbsp;team.
           </p>
         </div>
-        <div class="hero__actions enter">
+        <div class="hero__actions">
           <div class="hero__ctas">
             <a href="#proyectos" class="btn btn--primary magnetic">
               View projects
@@ -95,7 +93,7 @@
             <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             </a></li>
           </ul>
-          <button class="motion" type="button" data-motion aria-label="Pause animations" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="motion__pause" d="M9 6v12M15 6v12"/><path class="motion__play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <button class="motion" type="button" data-motion hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="motion__pause" d="M9 6v12M15 6v12"/><path class="motion__play" d="M8 5.5v13l10.5-6.5z"/></svg><span>Pause animations</span></button>
           <p class="hero__status">Tucumán, Argentina. Available for new projects.</p>
         </div>
       </div>
@@ -107,25 +105,25 @@
       <div class="ribbon__row" data-dir="-1"><div class="ribbon__set"><span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>React Native</span><span>Tailwind CSS</span><span>Express</span><span>Electron</span><span>Redux</span><span>Expo</span></div></div>
       <div class="ribbon__row" data-dir="1"><div class="ribbon__set"><span>PostgreSQL</span><span>Supabase</span><span>Playwright</span><span>AWS</span><span>Claude Code</span><span>Firebase</span><span>GitHub Actions</span><span>Vitest</span><span>Cloudflare</span><span>Drizzle ORM</span></div></div>
     </div>
-    <button class="motion motion--band" type="button" data-motion aria-label="Pause animations" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="motion__pause" d="M9 6v12M15 6v12"/><path class="motion__play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+    <button class="motion motion--band" type="button" data-motion hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="motion__pause" d="M9 6v12M15 6v12"/><path class="motion__play" d="M8 5.5v13l10.5-6.5z"/></svg><span>Pause animations</span></button>
     </div>
 
     <!-- ============ SOBRE MÍ ============ -->
     <section class="section about tone tone--teal" id="sobre-mi">
       <h2>About me</h2>
-      <p class="statement" id="statement">I’m a full stack developer from <em>Tucumán, Argentina</em>. I like building products that solve real problems, from the interface to the database.</p>
+      <p class="statement" id="statement">I’m a full stack developer from <em>Tucumán, Argentina</em>. Right now I’m building, from the interface to the database, the management system for a farm with around 1,400 hens.</p>
       <div class="about__grid">
         <ul class="facts">
-          <li class="reveal"><strong><span data-count="800">800</span> h</strong> of full stack training at Henry</li>
-          <li class="reveal"><strong><span data-count="7">7</span>+</strong> web, Android and full stack projects</li>
-          <li class="reveal"><strong><span data-count="3">3</span> apps</strong> for Android with their own APK: Hoja, Mi Compra and HabitQuest</li>
-          <li class="reveal"><strong>2 languages</strong>&nbsp;native&nbsp;Spanish and&nbsp;fluent&nbsp;English</li>
+          <li><strong>800 h</strong> of full stack training at Henry</li>
+          <li><strong>7 projects</strong> across web, Android and full stack</li>
+          <li><strong>3 apps</strong> for Android: Hoja, Mi Compra and HabitQuest</li>
+          <li><strong>2 languages</strong>&nbsp;native&nbsp;Spanish and&nbsp;fluent&nbsp;English</li>
         </ul>
         <div class="about__text">
-          <p class="reveal">
-            I worked on front end and back end for a US company as part of a remote agile team,
-            and I have built complete management systems (production, inventory, sales, invoicing)
-            for real businesses. My strengths are <strong>teamwork</strong>, <strong>adaptability</strong> and <strong>active listening</strong>.
+          <p>
+            Before that, I worked on front end and back end for a US company as part of a remote agile team.
+            I cover the whole path: I gather the business rules with the client, split the work into
+            <strong>small releases</strong> and verify each one before I call it done.
           </p>
         </div>
       </div>
@@ -136,29 +134,29 @@
       <h2>Experience</h2>
       <div class="xp__track" id="xpTrack">
           <article class="job">
-            <div class="job__meta reveal"><p class="date">Oct 2026 – present</p><p>Independent project, Tucumán</p></div>
+            <div class="job__meta"><p class="date">Oct 2026 – present</p><p>Independent project, Tucumán</p></div>
             <div class="job__body">
               <h3 class="reveal">Full Stack Developer <span class="at">at Pinar del Timbó</span></h3>
-              <p class="job__intro reveal">As the sole developer, I design and build the management system for an egg farm with around 1,400 laying hens.</p>
+              <p class="job__intro">As the sole developer, I design and build the management system for an egg farm with around 1,400 laying hens.</p>
               <ul class="job__list">
-                <li class="reveal">Gathered the business rules with the client and turned them into a plan of <strong>incremental releases</strong>, each verified separately.</li>
-                <li class="reveal">Built the back office with <strong>React, TypeScript and Supabase</strong>: production, inventory by location, supplies, customers, orders and delivery, usable on desktop and mobile.</li>
-                <li class="reveal">Implemented security in <strong>PostgreSQL</strong> with row-level security (RLS) policies and separate development and production environments.</li>
-                <li class="reveal">Automated quality checks with <strong>Vitest, Playwright and GitHub Actions</strong>, plus regular encrypted database backups.</li>
+                <li>Gathered the business rules with the client and turned them into a plan of <strong>incremental releases</strong>, each verified separately.</li>
+                <li>Built the system with <strong>React, TypeScript and Supabase</strong>: production, inventory by location, supplies, customers, orders and delivery, usable on desktop and mobile.</li>
+                <li>Protected the data in <strong>PostgreSQL</strong> so each user can only reach what they should (row-level security, RLS), with separate development and production environments.</li>
+                <li>Every change goes through automated tests with <strong>Vitest, Playwright and GitHub Actions</strong>, and the database has regular encrypted backups.</li>
               </ul>
             </div>
           </article>
           <article class="job">
-            <div class="job__meta reveal"><p class="date">Sep 2024 – Oct 2024</p><p>Remote, Virginia, USA</p></div>
+            <div class="job__meta"><p class="date">Sep 2024 – Oct 2024</p><p>Remote, Virginia, USA</p></div>
             <div class="job__body">
               <h3 class="reveal">Junior Full Stack Developer <span class="at">at Bocancorp</span></h3>
-              <p class="job__intro reveal">Contributed to the corporate blog, the dashboard and the login system, working on both the front end and the back end.</p>
+              <p class="job__intro">Contributed to the corporate blog, the dashboard and the login system, working on both the front end and the back end.</p>
               <ul class="job__list">
-                <li class="reveal">Developed responsive interfaces with <strong>React, Next.js and Tailwind CSS</strong> for the blog and the dashboard.</li>
-                <li class="reveal">Implemented the <strong>authentication</strong> system and <strong>global state</strong> management.</li>
-                <li class="reveal">Built back-end features in <strong>Node.js on AWS</strong> with DynamoDB.</li>
-                <li class="reveal">Used <strong>AI</strong> tools to speed up development, debug and document code.</li>
-                <li class="reveal">Worked remotely on an agile team (<strong>Scrum</strong>), following Git best practices.</li>
+                <li>Developed responsive interfaces with <strong>React, Next.js and Tailwind CSS</strong> for the blog and the dashboard.</li>
+                <li>Implemented the <strong>authentication</strong> system and <strong>global state</strong> management.</li>
+                <li>Built back-end features in <strong>Node.js on AWS</strong> with DynamoDB.</li>
+                <li>Used <strong>AI</strong> tools to speed up development, debug and document code.</li>
+                <li>Worked remotely on an agile team (<strong>Scrum</strong>), following Git best practices.</li>
               </ul>
             </div>
           </article>
@@ -168,17 +166,18 @@
     <!-- ============ PROYECTOS ============ -->
     <section class="section projects tone tone--grain" id="proyectos">
       <h2>Selected projects</h2>
+      <p class="section__note">Screenshots show each app in its original Spanish.</p>
       <div class="stack" id="stack">
         <article class="panel panel--pinar">
           <div class="panel__card">
             <div class="panel__text">
               <h3>Pinar del Timbó</h3>
               <p class="panel__meta">Main project, private code</p>
-              <p>Egg farm management system built in incremental releases. It connects production, inventory by location, orders, payments and courier cash reconciliation. I designed and developed it from start to finish, with end-to-end tests and CI.</p>
+              <p>Brings egg production, inventory by location, orders, payments and courier cash reconciliation into a single system. Automated tests walk through complete workflows, the way a person would.</p>
               <p class="tech">React, TypeScript, Supabase and PostgreSQL</p>
             </div>
             <div class="panel__media">
-              <figure class="panel__screen tilt">
+              <figure class="panel__screen">
                 <img src="../assets/projects/pinar.webp" alt="Pinar del Timbó: operations dashboard in Spanish with the day’s production, feed and stock by location (demo data)" loading="lazy" decoding="async" width="1600" height="929" />
               </figure>
               <ol class="flow" aria-label="System modules">
@@ -196,7 +195,7 @@
             <div class="panel__text">
               <h3>Cartógrafo</h3>
               <p class="panel__meta">Private code</p>
-              <p>Procedural fantasy world generator that runs in the browser: my own Simplex noise, biomes, rivers and lakes, cities with names from four cultures, and kingdoms with borders. Written from scratch, with no noise or map libraries; exports to PNG, SVG and JSON.</p>
+              <p>Generates fantasy worlds in the browser: terrain, biomes, rivers and lakes, cities with names from four cultures, and kingdoms with borders. Written from scratch, with no map libraries: even the Simplex noise that shapes the terrain is my own. Exports to PNG, SVG and JSON.</p>
               <p class="tech">TypeScript, Canvas and Web Workers</p>
             </div>
             <figure class="panel__map">
@@ -209,7 +208,7 @@
             <div class="panel__text">
               <h3>HabitQuest</h3>
               <p class="panel__meta">Android app, private code</p>
-              <p>Android habit tracker with RPG progression: your character levels up with every habit you complete. It works offline, with no accounts or back end; all data stays on the device.</p>
+              <p>Android habit tracker with RPG progression: your character levels up with every habit you complete. It works offline and needs no account; all data stays on the device.</p>
               <p class="tech">React Native, Expo, SQLite and Zustand</p>
             </div>
             <figure class="panel__phones">
@@ -222,7 +221,7 @@
           <div class="panel__card">
             <div class="panel__text">
               <h3>Gestión comercial</h3>
-              <p class="panel__meta">Business management, team project</p>
+              <p class="panel__meta">Business management, academic team project</p>
               <p>System built as a team to manage stock, sales, invoicing and customer credit accounts, with separate permissions for administrators and salespeople and a dashboard showing sales by day, month and payment method.</p>
               <p class="tech">Next.js, Drizzle ORM, Turso (SQLite) and Chart.js</p>
               <p class="links">
@@ -232,7 +231,7 @@
                 <a class="link" href="https://github.com/FacundoEchavarria/SegundoParcialProgramacion-Echavarria-Gonzalez-Ruiz" target="_blank" rel="noopener">View code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a>
               </p>
             </div>
-            <figure class="panel__screen tilt">
+            <figure class="panel__screen">
               <img src="../assets/projects/gestion-comercial.jpg" alt="Gestión comercial: home dashboard in Spanish with sales for the day and month, customer credit balance and charts" loading="lazy" decoding="async" width="1600" height="1000" />
             </figure>
           </div>
@@ -242,11 +241,11 @@
             <div class="panel__text">
               <h3>JusticIA</h3>
               <p class="panel__meta">Final project, team of 3, private code</p>
-              <p>Platform for employment lawyers in Tucumán: research court rulings with verifiable sources and calculate employment claims with an explained breakdown and a history of results. Amounts are computed by a deterministic engine on the back end.</p>
+              <p>Platform for employment lawyers in Tucumán: research court rulings with verifiable sources and calculate employment claims with an explained breakdown and a history of results. Amounts come from fixed calculation rules, not from the AI.</p>
               <p>Includes subscriptions through Mercado Pago and separate access for each law firm.</p>
               <p class="tech">React, Express, PostgreSQL + pgvector, OpenAI and Mercado Pago</p>
             </div>
-            <figure class="panel__screen tilt">
+            <figure class="panel__screen">
               <img src="../assets/projects/justicia.webp" alt="JusticIA: employment claim calculator in Spanish with the total, its breakdown and the details of a fictional case" loading="lazy" decoding="async" width="1600" height="1000" />
             </figure>
           </div>
@@ -260,7 +259,7 @@
           <p>Web and Android reader for PDF, Word, Excel and Markdown that processes documents on the device, without uploading them to a server.</p>
           <p class="tech">JavaScript, PDF.js and IndexedDB</p>
           <p class="links">
-            <a class="link" href="https://github.com/FacundoEchavarria/Lector-documentos/blob/main/releases/README.md" target="_blank" rel="noopener">Download APK <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a>
+            <a class="link" href="https://github.com/FacundoEchavarria/Lector-documentos/blob/main/releases/README.md" target="_blank" rel="noopener">View downloads <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a>
             <a class="link" href="https://github.com/FacundoEchavarria/Lector-documentos" target="_blank" rel="noopener">View code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a>
           </p>
         </article>
@@ -277,20 +276,20 @@
 
     <!-- ============ CÓMO TRABAJO CON IA ============ -->
     <section class="section tone tone--indigo" id="como-trabajo">
-      <h2>AI agents, with a method</h2>
-      <p class="method__intro reveal">I work with agents like <strong>Claude Code</strong> and <strong>Codex</strong> in three steps.</p>
+      <h2>How I work with AI agents</h2>
+      <p class="method__intro">I work with agents like <strong>Claude Code</strong> and <strong>Codex</strong> in three steps.</p>
       <ol class="method" id="method">
         <li>
           <h3 class="reveal">I plan in small releases</h3>
-          <p class="reveal">I gather the business rules and split the work into small releases that are verified separately.</p>
+          <p>I gather the business rules and split the work into small releases that are verified separately.</p>
         </li>
         <li>
           <h3 class="reveal">I build with context</h3>
-          <p class="reveal">I document business rules and decisions so the agent has the project’s context.</p>
+          <p>I document business rules and decisions so the agent has the project’s context.</p>
         </li>
         <li>
           <h3 class="reveal">I verify before delivering</h3>
-          <p class="reveal">Every change goes through <strong>automated tests</strong> and <strong>CI with GitHub Actions</strong> before I call it done.</p>
+          <p>Every change goes through <strong>automated tests</strong>, run by <strong>GitHub Actions</strong>, before I call it done.</p>
         </li>
       </ol>
     </section>
@@ -298,14 +297,15 @@
     <!-- ============ HABILIDADES ============ -->
     <section class="section tone tone--slate" id="habilidades">
       <h2>Skills</h2>
+      <p class="section__note">In white, what I used in the jobs and projects on this page. In gray, what I also know.</p>
       <dl class="skills">
-        <div class="row reveal"><dt>Frontend</dt><dd>TypeScript, JavaScript, React, Next.js, Redux, Tailwind CSS, Vite</dd></div>
-        <div class="row reveal"><dt>Backend and data</dt><dd>Node.js, Express, C#, SQL / PostgreSQL, Supabase, Firebase, Turso, Drizzle ORM, Zod</dd></div>
-        <div class="row reveal"><dt>Mobile and desktop</dt><dd>React Native, Expo, Electron, Android (APK)</dd></div>
-        <div class="row reveal"><dt>Testing and quality</dt><dd>Vitest, Playwright, Testing Library, ESLint, GitHub Actions (CI)</dd></div>
-        <div class="row reveal"><dt>Cloud and tools</dt><dd>AWS, DynamoDB, Vercel, Cloudflare, Git, Scrum</dd></div>
-        <div class="row reveal"><dt>Artificial intelligence</dt><dd>Claude Code, Codex, Antigravity, OpenAI API, AI-assisted development, Prompt engineering</dd></div>
-        <div class="row reveal"><dt>Languages</dt><dd>Native Spanish, fluent English</dd></div>
+        <div class="row"><dt>Frontend</dt><dd><strong>TypeScript, JavaScript, React, Next.js, Tailwind CSS</strong>, Redux, Vite</dd></div>
+        <div class="row"><dt>Backend and data</dt><dd><strong>Node.js, Express, SQL, PostgreSQL, Supabase, Firebase, Turso, Drizzle ORM</strong>, C#, Zod</dd></div>
+        <div class="row"><dt>Mobile and desktop</dt><dd><strong>React Native, Expo</strong>, Electron</dd></div>
+        <div class="row"><dt>Testing and quality</dt><dd><strong>Vitest, Playwright, GitHub Actions</strong>, Testing Library, ESLint</dd></div>
+        <div class="row"><dt>Cloud and tools</dt><dd><strong>AWS, DynamoDB, Git, Scrum</strong>, Vercel, Cloudflare</dd></div>
+        <div class="row"><dt>Artificial intelligence</dt><dd><strong>Claude Code, Codex, OpenAI API</strong>, Antigravity</dd></div>
+        <div class="row"><dt>Languages</dt><dd><strong>Native Spanish, fluent English</strong></dd></div>
       </dl>
     </section>
 
@@ -313,18 +313,18 @@
     <section class="section tone tone--forest edu-section" id="educacion">
       <h2>Education</h2>
       <ol class="edu" id="edu">
-        <li class="reveal">
+        <li>
           <p class="date">Feb 2025 – present</p>
           <h3>Associate Degree in Programming</h3>
           <p>Tecnicatura Universitaria en Programación, Universidad Tecnológica Nacional (UTN)</p>
           <p>Software development, algorithms, databases, data structures and systems architecture.</p>
         </li>
-        <li class="reveal">
+        <li>
           <p class="date">2024</p>
           <h3>Full Stack Web Development</h3>
           <p>Henry Bootcamp · 800 hours of theory and hands-on training</p>
         </li>
-        <li class="reveal">
+        <li>
           <p class="date">2020 – 2022</p>
           <h3>Systems Engineering <span class="muted">(two years of coursework)</span></h3>
           <p>Universidad Tecnológica de Tucumán</p>
@@ -337,10 +337,14 @@
       <div class="contact__inner">
         <h2 class="contact__title"><span class="l">Got a project</span> <span class="l">or a job opening?</span> <span class="l">Let’s talk.</span></h2>
         <div class="contact__row">
-          <button class="email-copy magnetic" type="button" id="emailCopy" data-email="facundoechavarriap@gmail.com">
-            <span class="email-copy__text">facundoechavarriap@gmail.com</span>
-            <span class="email-copy__hint" id="emailHint" role="status">Copy</span>
-          </button>
+          <div class="email">
+            <a class="email__write magnetic" href="mailto:facundoechavarriap@gmail.com">
+              <span class="email__address">facundoechavarriap@gmail.com</span>
+              <span class="email__chip">Email me</span>
+            </a>
+            <button class="btn btn--ink" type="button" id="emailCopy" data-email="facundoechavarriap@gmail.com">Copy email</button>
+            <span class="sr-only" id="emailStatus" role="status"></span>
+          </div>
           <ul class="contact__links">
             <li><a href="https://www.linkedin.com/in/facundo-echavarria-pacios-718089276/" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="https://github.com/FacundoEchavarria" target="_blank" rel="noopener">GitHub</a></li>
@@ -357,6 +361,6 @@
     <a href="#inicio" class="footer__top">Back to top</a>
   </footer>
 
-  <script src="../script.js?v=39"></script>
+  <script src="../script.js?v=40"></script>
 </body>
 </html>

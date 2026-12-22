@@ -58,38 +58,32 @@
   setTimeout(() => document.body.classList.add("is-loaded"), 60);
 
   /* ---------- Aparición al bajar, escalonada entre hermanos ---------- */
-  const countUp = (el) => {
-    const end = +el.dataset.count;
-    el.style.minWidth = `${el.offsetWidth}px`; // que el texto de al lado no se corra
-    const t0 = performance.now();
-    const step = (t) => {
-      const p = clamp((t - t0) / 1200);
-      el.textContent = Math.round(end * (1 - (1 - p) ** 3));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
   const seen = new IntersectionObserver((entries) => {
     entries.filter((e) => e.isIntersecting).forEach((e, n) => {
       e.target.style.setProperty("--d", n);
       e.target.classList.add("is-visible");
-      if (!calm) e.target.querySelectorAll("[data-count]").forEach(countUp);
       seen.unobserve(e.target);
     });
   }, { rootMargin: "0px 0px -10% 0px" });
-  $$(".reveal, h2").forEach((el) => seen.observe(el));
+  $$(".reveal, .row, h2").forEach((el) => seen.observe(el));
 
   /* ---------- Pausa ----------
      Un mismo estado frena todo lo que se mueve solo: el rol, el carrusel y el recorrido de Pinar. */
   let still = false;
+  try { still = !calm && sessionStorage.getItem("still") === "1"; } catch {} // se recuerda al cambiar de idioma
   const onStill = [];
-  if (!calm) $$("[data-motion]").forEach((btn, _, all) => {
+  const motionButtons = $$("[data-motion]");
+  const applyStill = () => {
+    document.documentElement.classList.toggle("is-still", still);
+    motionButtons.forEach((b) => (b.querySelector("span").textContent = still ? text.play : text.pause));
+    onStill.forEach((fn) => fn());
+  };
+  if (!calm) motionButtons.forEach((btn) => {
     btn.hidden = false;
     btn.addEventListener("click", () => {
       still = !still;
-      document.documentElement.classList.toggle("is-still", still);
-      all.forEach((b) => b.setAttribute("aria-label", still ? text.play : text.pause));
-      onStill.forEach((fn) => fn());
+      try { sessionStorage.setItem("still", still ? "1" : "0"); } catch {}
+      applyStill();
     });
   });
 
@@ -366,15 +360,6 @@
     }, { passive: true });
     document.documentElement.addEventListener("pointerleave", () => { awake = false; glow.classList.remove("is-on"); });
 
-    $$(".panel__card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        const scale = r.width / card.offsetWidth;
-        set(card, "--mx", `${(e.clientX - r.left) / scale}px`);
-        set(card, "--my", `${(e.clientY - r.top) / scale}px`);
-      });
-    });
-
     $$(".magnetic").forEach((el) => {
       const reach = el.offsetWidth > 260 ? 8 : 14;
       el.addEventListener("pointermove", (e) => {
@@ -385,15 +370,6 @@
       });
       el.addEventListener("pointerleave", () => (el.style.transform = ""));
     });
-
-    $$(".tilt").forEach((el) => {
-      const lean = (x, y) => { set(el, "--ry", `${x * 6}deg`); set(el, "--rx", `${y * -5}deg`); };
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        lean((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
-      });
-      el.addEventListener("pointerleave", () => lean(0, 0));
-    });
   }
 
   /* ---------- Sección activa ---------- */
@@ -401,13 +377,13 @@
   const langLink = $("#langLink");
   const navIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      const link = links.find((a) => a.getAttribute("href") === `#${e.target.id}`);
-      link.classList.toggle("is-active", e.isIntersecting);
+      const { id } = e.target;
+      links.find((a) => a.getAttribute("href") === `#${id}`)?.classList.toggle("is-active", e.isIntersecting);
+      // Al cambiar de idioma se sigue en la misma sección, esté o no en el menú
+      if (e.isIntersecting) langLink.hash = id === "inicio" ? "" : id;
     });
-    // Al cambiar de idioma se sigue en la misma sección
-    langLink.hash = links.find((a) => a.classList.contains("is-active"))?.hash ?? "";
   }, { rootMargin: "-45% 0px -54% 0px" });
-  links.forEach((a) => navIO.observe($(a.getAttribute("href"))));
+  $$("main > section[id]").forEach((el) => navIO.observe(el));
 
   /* ---------- Menú del celular ---------- */
   const toggle = $("#navToggle");
@@ -427,18 +403,19 @@
 
   /* ---------- Copiar email ---------- */
   const emailBtn = $("#emailCopy");
-  const hint = $("#emailHint");
-  const hintLabel = hint.textContent;
+  const emailStatus = $("#emailStatus");
+  const copyLabel = emailBtn.textContent;
   emailBtn.addEventListener("click", async () => {
     const email = emailBtn.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
-      hint.textContent = text.copied;
+      emailBtn.textContent = emailStatus.textContent = text.copied;
     } catch {
       location.href = `mailto:${email}`;
     }
-    setTimeout(() => (hint.textContent = hintLabel), 2000);
+    setTimeout(() => { emailBtn.textContent = copyLabel; emailStatus.textContent = ""; }, 2000);
   });
 
+  if (still) applyStill();
   $("#year").textContent = new Date().getFullYear();
 })();
