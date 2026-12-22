@@ -108,6 +108,23 @@
     });
   }
 
+  /* ---------- Frase que se enciende palabra por palabra ---------- */
+  const statement = $("#statement");
+  const words = [];
+  const walk = document.createTreeWalker(statement, NodeFilter.SHOW_TEXT);
+  const texts = [];
+  while (walk.nextNode()) texts.push(walk.currentNode);
+  texts.forEach((node) => {
+    node.replaceWith(...node.textContent.split(/(\s+)/).map((part) => {
+      if (!part.trim()) return part;
+      const w = document.createElement("span");
+      w.className = "w";
+      w.textContent = part;
+      words.push(w);
+      return w;
+    }));
+  });
+
   /* ---------- Todo lo que depende del scroll ----------
      El scroll solo fija el destino; cada valor llega con inercia. */
   const scrubs = new Map();
@@ -140,6 +157,7 @@
   const steps = [...method.children];
   const contact = $("#contacto");
   const panels = $$(".panel").map((el) => ({ el, card: el.firstElementChild }));
+  const lightWords = (lit) => words.forEach((w, i) => set(w, "--o", (0.2 + 0.8 * clamp((lit - i) / 5)).toFixed(3)));
 
   // Sin movimiento, cada pieza queda en su estado final: los valores por defecto de styles.css
   let resting = false;
@@ -150,6 +168,7 @@
     scrubs.clear();
     progress.style.transform = "";
     photo.style.removeProperty("--sy");
+    words.forEach((w) => w.style.removeProperty("--o"));
     panels.forEach(({ card }) => ["--v", "--c"].forEach((name) => card.style.removeProperty(name)));
     [edu, contact, ...steps].forEach((el) => el.style.removeProperty("--p"));
     steps.forEach((li) => li.classList.add("is-on"));
@@ -164,6 +183,9 @@
     const top = (el) => el.getBoundingClientRect().top;
     scrub("progress", y / Math.max(1, document.documentElement.scrollHeight - vh), (v) => (progress.style.transform = `scaleX(${v})`));
     scrub("photo", Math.min(y, vh) * 0.05, (v) => set(photo, "--sy", `${v.toFixed(2)}px`), 0.1);
+
+    const st = statement.getBoundingClientRect();
+    scrub("words", clamp((vh * 0.88 - st.top) / (vh * 0.42 + st.height * 0.5)) * (words.length + 5), lightWords, 0.02);
 
     const tops = panels.map((p) => top(p.el));
     panels.forEach((p, i) => {
