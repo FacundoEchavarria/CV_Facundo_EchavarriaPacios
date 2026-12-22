@@ -7,14 +7,17 @@
   <meta name="description" content="Desarrollador Full Stack de Tucumán, Argentina. Aplicaciones web y sistemas de gestión con TypeScript, React, Next.js, Node.js y SQL." />
   <meta property="og:title" content="Facundo Echavarría Pacios · Desarrollador Full Stack" />
   <meta property="og:description" content="Aplicaciones web y sistemas de gestión con TypeScript, React, Next.js, Node.js y SQL." />
-  <meta property="og:image" content="assets/foto.jpg" />
+  <meta property="og:image" content="assets/og.jpg" />
+  <link rel="alternate" hreflang="es" href="index.html" />
+  <link rel="alternate" hreflang="en" href="en/index.html" />
   <meta name="theme-color" content="#0b0c0f" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0c0f'/><text x='50%' y='54%' font-family='Arial' font-weight='700' font-size='28' fill='%23c8f25d' text-anchor='middle' dominant-baseline='middle'>FE</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="texturas.css?v=37" />
+  <link rel="stylesheet" href="styles.css?v=37" />
 </head>
 <body>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -26,10 +29,12 @@
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#experiencia">Experiencia</a>
       <a href="#proyectos">Proyectos</a>
+      <a href="#como-trabajo">Cómo trabajo</a>
       <a href="#habilidades">Habilidades</a>
       <a href="#educacion">Educación</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <a class="nav__lang" id="langLink" href="en/index.html" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
     <a class="btn btn--ghost btn--sm nav__cv" href="assets/CV-Facundo-Echavarria-Pacios.pdf" download>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
       CV
@@ -41,9 +46,9 @@
 
   <main>
     <!-- ============ INICIO ============ -->
-    <section class="hero" id="inicio">
+    <section class="hero tone tone--grain" id="inicio">
       <div class="hero__stage">
-        <img class="hero__photo" id="photo" src="assets/foto.jpg" alt="Foto de Facundo Echavarría Pacios" width="358" height="358" fetchpriority="high" decoding="async" />
+        <img class="hero__photo" id="photo" src="assets/foto.webp" alt="Foto de Facundo Echavarría Pacios" width="1000" height="1123" fetchpriority="high" decoding="async" />
         <h1 class="hero__title" aria-label="Facundo Echavarría Pacios">
           <span class="line line--a"><span class="split">Facundo</span></span>
           <span class="line line--b"><span class="split accent">Echavarría Pacios</span></span>
@@ -82,13 +87,15 @@
     </section>
 
     <!-- Carrusel de tecnologías: decorativo (se puede arrastrar), la lista completa está en Habilidades -->
+    <div class="band tone tone--green">
     <div class="ribbon" id="ribbon" aria-hidden="true">
       <div class="ribbon__row" data-dir="-1"><div class="ribbon__set"><span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>React Native</span><span>Tailwind CSS</span><span>Express</span><span>Electron</span><span>Redux</span><span>Expo</span></div></div>
       <div class="ribbon__row" data-dir="1"><div class="ribbon__set"><span>PostgreSQL</span><span>Supabase</span><span>Playwright</span><span>AWS</span><span>Claude Code</span><span>Firebase</span><span>GitHub Actions</span><span>Vitest</span><span>Cloudflare</span><span>Drizzle ORM</span></div></div>
     </div>
+    </div>
 
     <!-- ============ SOBRE MÍ ============ -->
-    <section class="section about" id="sobre-mi">
+    <section class="section about tone tone--teal" id="sobre-mi">
       <h2>Sobre mí</h2>
       <p class="statement" id="statement">Soy desarrollador full stack de <em>San Miguel de Tucumán</em>. Me gusta construir productos que resuelven problemas reales: desde la interfaz hasta la base de datos.</p>
       <div class="about__grid">
@@ -96,7 +103,7 @@
           <li class="reveal"><strong><span data-count="800">800</span> h</strong> de formación full stack en Henry</li>
           <li class="reveal"><strong><span data-count="7">7</span>+</strong> proyectos web, Android y full stack</li>
           <li class="reveal"><strong><span data-count="3">3</span> apps</strong> Android con APK propio: Hoja, Mi Compra y HabitQuest</li>
-          <li class="reveal"><strong>Inglés</strong> fluido, español nativo</li>
+          <li class="reveal"><strong>2 idiomas</strong>&nbsp;español&nbsp;nativo e&nbsp;inglés&nbsp;fluido</li>
         </ul>
         <div class="about__text">
           <p class="reveal">
@@ -104,18 +111,12 @@
             y desarrollé sistemas de gestión completos —producción, inventario, ventas, facturación—
             para negocios reales. Me destaco por el <strong>trabajo en equipo</strong>, la <strong>adaptabilidad</strong> y la <strong>escucha activa</strong>.
           </p>
-          <h3 class="reveal">Cómo trabajo con IA</h3>
-          <p class="reveal">
-            Uso agentes como <strong>Claude Code</strong> y <strong>Codex</strong> con método: planifico el trabajo en entregas chicas,
-            documento las reglas de negocio y las decisiones para que el agente tenga contexto, y valido cada cambio
-            con tests automáticos y CI antes de darlo por terminado.
-          </p>
         </div>
       </div>
     </section>
 
     <!-- ============ EXPERIENCIA ============ -->
-    <section class="section xp" id="experiencia">
+    <section class="section xp tone tone--blue" id="experiencia">
       <h2>Experiencia</h2>
       <div class="xp__track" id="xpTrack">
           <article class="job">
@@ -149,7 +150,7 @@
     </section>
 
     <!-- ============ PROYECTOS ============ -->
-    <section class="section projects" id="proyectos">
+    <section class="section projects tone tone--grain" id="proyectos">
       <h2>Proyectos seleccionados</h2>
       <div class="stack" id="stack">
         <article class="panel panel--pinar">
@@ -160,14 +161,18 @@
               <p>Sistema de gestión avícola desarrollado por entregas: conecta producción, inventario por ubicación, pedidos, cobros y rendiciones de cadetería. Lo diseñé y desarrollé de punta a punta, con tests de extremo a extremo y CI.</p>
               <p class="tech">React, TypeScript, Supabase y PostgreSQL</p>
             </div>
-            <ol class="flow" aria-label="Módulos del sistema">
-              <li>Insumos</li>
-              <li>Producción</li>
-              <li>Inventario por ubicación</li>
-              <li>Clientes y pedidos</li>
-              <li>Reparto y cadetería</li>
-              <li class="flow__admin">Acceso del administrador</li>
-            </ol>
+            <div class="panel__media">
+              <figure class="panel__screen tilt">
+                <img src="assets/projects/pinar.webp" alt="Pinar del Timbó: panel operativo con la producción del día, el alimento y el stock por ubicación (datos de demostración)" loading="lazy" decoding="async" width="1600" height="929" />
+              </figure>
+              <ol class="flow" aria-label="Módulos del sistema">
+                <li>Insumos</li>
+                <li>Producción</li>
+                <li>Inventario</li>
+                <li>Clientes y pedidos</li>
+                <li>Reparto</li>
+              </ol>
+            </div>
           </div>
         </article>
         <article class="panel panel--carto">
@@ -222,15 +227,12 @@
               <h3>JusticIA</h3>
               <p class="panel__meta">Trabajo final, equipo de 3, código privado</p>
               <p>Plataforma para abogados laboralistas de Tucumán: permite investigar sentencias con fuentes verificables y calcular liquidaciones explicables, con historial de resultados. Los importes los calcula un motor determinista en el backend.</p>
+              <p>Incluye suscripciones con Mercado Pago y acceso separado por estudio.</p>
               <p class="tech">React, Express, PostgreSQL + pgvector, OpenAI y Mercado Pago</p>
             </div>
-            <ul class="features" aria-label="Funcionalidades de JusticIA">
-              <li class="reveal">Búsqueda de jurisprudencia con fuentes</li>
-              <li class="reveal">Calculadora de liquidaciones</li>
-              <li class="reveal">Historial de resultados</li>
-              <li class="reveal">Suscripciones con Mercado Pago</li>
-              <li class="reveal">Acceso separado por estudio</li>
-            </ul>
+            <figure class="panel__screen tilt">
+              <img src="assets/projects/justicia.webp" alt="JusticIA: calculadora de liquidaciones con el total, su composición y los datos de un caso ficticio" loading="lazy" decoding="async" width="1600" height="1000" />
+            </figure>
           </div>
         </article>
       </div>
@@ -257,8 +259,28 @@
       </div>
     </section>
 
+    <!-- ============ CÓMO TRABAJO CON IA ============ -->
+    <section class="section tone tone--indigo" id="como-trabajo">
+      <h2>Agentes de IA, con método</h2>
+      <p class="method__intro reveal">Trabajo con agentes como <strong>Claude Code</strong> y <strong>Codex</strong> en tres pasos.</p>
+      <ol class="method" id="method">
+        <li>
+          <h3 class="reveal">Planifico por entregas</h3>
+          <p class="reveal">Relevo las reglas de negocio y divido el trabajo en entregas chicas que se verifican por separado.</p>
+        </li>
+        <li>
+          <h3 class="reveal">Desarrollo con contexto</h3>
+          <p class="reveal">Documento las reglas de negocio y las decisiones para que el agente tenga el contexto del proyecto.</p>
+        </li>
+        <li>
+          <h3 class="reveal">Verifico antes de entregar</h3>
+          <p class="reveal">Cada cambio pasa por <strong>tests automáticos</strong> y <strong>CI con GitHub Actions</strong> antes de darlo por terminado.</p>
+        </li>
+      </ol>
+    </section>
+
     <!-- ============ HABILIDADES ============ -->
-    <section class="section" id="habilidades">
+    <section class="section tone tone--slate" id="habilidades">
       <h2>Habilidades</h2>
       <dl class="skills">
         <div class="row reveal"><dt>Frontend</dt><dd>TypeScript, JavaScript, React, Next.js, Redux, Tailwind CSS, Vite</dd></div>
@@ -272,7 +294,7 @@
     </section>
 
     <!-- ============ EDUCACIÓN ============ -->
-    <section class="section" id="educacion">
+    <section class="section tone tone--forest edu-section" id="educacion">
       <h2>Educación</h2>
       <ol class="edu" id="edu">
         <li class="reveal">
@@ -314,12 +336,12 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer tone">
     <span>© <span id="year"></span> Facundo Echavarría Pacios</span>
     <span>San Miguel de Tucumán, Argentina</span>
     <a href="#inicio" class="footer__top">Volver arriba</a>
   </footer>
 
-  <script src="script.js?v=25"></script>
+  <script src="script.js?v=37"></script>
 </body>
 </html>

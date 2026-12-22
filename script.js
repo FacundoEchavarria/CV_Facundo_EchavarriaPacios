@@ -4,6 +4,10 @@
   const clamp = (n) => Math.min(1, Math.max(0, n));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const text = document.documentElement.lang === "en"
+    ? { open: "Open menu", close: "Close menu", copied: "Copied!" }
+    : { open: "Abrir menú", close: "Cerrar menú", copied: "¡Copiado!" };
+
   const set = (el, name, value) => el.style.setProperty(name, value);
 
   /* ---------- Motor: un solo loop, que duerme cuando no hay nada en movimiento ----------
@@ -142,6 +146,8 @@
   const track = $("#xpTrack");
   const jobs = $$(".job");
   const edu = $("#edu");
+  const method = $("#method");
+  const steps = [...method.children];
   const contact = $("#contacto");
   const panels = $$(".panel").map((el) => ({ el, card: el.firstElementChild }));
   const lightWords = (lit) => words.forEach((w, i) => set(w, "--o", (0.2 + 0.8 * clamp((lit - i) / 5)).toFixed(3)));
@@ -153,7 +159,7 @@
     if (calm) return;
     const top = (el) => el.getBoundingClientRect().top;
     scrub("progress", y / Math.max(1, document.documentElement.scrollHeight - vh), (v) => (progress.style.transform = `scaleX(${v})`));
-    scrub("photo", Math.min(y, vh) * 0.18, (v) => set(photo, "--sy", `${v.toFixed(2)}px`), 0.1);
+    scrub("photo", Math.min(y, vh) * 0.05, (v) => set(photo, "--sy", `${v.toFixed(2)}px`), 0.1);
 
     const st = statement.getBoundingClientRect();
     scrub("words", clamp((vh * 0.88 - st.top) / (vh * 0.42 + st.height * 0.5)) * (words.length + 5), lightWords, 0.02);
@@ -172,6 +178,9 @@
       if (next !== undefined) scrub(`c${i}`, clamp((vh - next) / (vh - 92)), (v) => set(p.card, "--c", v.toFixed(4)));
     });
 
+    // La línea recorre los tres pasos y enciende cada uno al llegar
+    scrub("method", clamp((vh * 0.82 - top(method)) / (vh * 0.5)) * steps.length, (v) =>
+      steps.forEach((li, i) => { set(li, "--p", clamp(v - i).toFixed(4)); li.classList.toggle("is-on", v > i + 0.04); }), 0.003);
     scrub("edu", clamp((vh * 0.9 - top(edu)) / (vh * 0.45)), (v) => set(edu, "--p", v.toFixed(4)));
     scrub("contact", clamp((vh - top(contact)) / (vh * 0.6)), (v) => set(contact, "--p", v.toFixed(4)));
     if (settled) wake(glideAll);
@@ -343,11 +352,14 @@
 
   /* ---------- Sección activa ---------- */
   const links = $$(".nav__links a");
+  const langLink = $("#langLink");
   const navIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       const link = links.find((a) => a.getAttribute("href") === `#${e.target.id}`);
       link.classList.toggle("is-active", e.isIntersecting);
     });
+    // Al cambiar de idioma se sigue en la misma sección
+    langLink.hash = links.find((a) => a.classList.contains("is-active"))?.hash ?? "";
   }, { rootMargin: "-45% 0px -54% 0px" });
   links.forEach((a) => navIO.observe($(a.getAttribute("href"))));
 
@@ -356,7 +368,7 @@
   const setMenu = (open) => {
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    toggle.setAttribute("aria-label", open ? text.close : text.open);
   };
   toggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
   links.forEach((a) => a.addEventListener("click", () => setMenu(false)));
@@ -375,7 +387,7 @@
     const email = emailBtn.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
-      hint.textContent = "¡Copiado!";
+      hint.textContent = text.copied;
     } catch {
       location.href = `mailto:${email}`;
     }
