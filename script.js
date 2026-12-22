@@ -5,8 +5,8 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const text = document.documentElement.lang === "en"
-    ? { open: "Open menu", close: "Close menu", copied: "Copied!" }
-    : { open: "Abrir menú", close: "Cerrar menú", copied: "¡Copiado!" };
+    ? { open: "Open menu", close: "Close menu", copied: "Copied!", pause: "Pause animations", play: "Resume animations" }
+    : { open: "Abrir menú", close: "Cerrar menú", copied: "¡Copiado!", pause: "Pausar animaciones", play: "Reanudar animaciones" };
 
   const set = (el, name, value) => el.style.setProperty(name, value);
 
@@ -58,33 +58,41 @@
   setTimeout(() => document.body.classList.add("is-loaded"), 60);
 
   /* ---------- Aparición al bajar, escalonada entre hermanos ---------- */
-  const countUp = (el) => {
-    const end = +el.dataset.count;
-    el.style.minWidth = `${el.offsetWidth}px`; // que el texto de al lado no se corra
-    const t0 = performance.now();
-    const step = (t) => {
-      const p = clamp((t - t0) / 1200);
-      el.textContent = Math.round(end * (1 - (1 - p) ** 3));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
   const seen = new IntersectionObserver((entries) => {
     entries.filter((e) => e.isIntersecting).forEach((e, n) => {
       e.target.style.setProperty("--d", n);
       e.target.classList.add("is-visible");
-      if (!calm) e.target.querySelectorAll("[data-count]").forEach(countUp);
       seen.unobserve(e.target);
     });
   }, { rootMargin: "0px 0px -10% 0px" });
-  $$(".reveal, h2").forEach((el) => seen.observe(el));
+  $$(".reveal, .row, h2").forEach((el) => seen.observe(el));
+
+  /* ---------- Pausa ----------
+     Un mismo estado frena todo lo que se mueve solo: el rol, el carrusel y el recorrido de Pinar. */
+  let still = false;
+  try { still = !calm && sessionStorage.getItem("still") === "1"; } catch {} // se recuerda al cambiar de idioma
+  const onStill = [];
+  const motionButtons = $$("[data-motion]");
+  const applyStill = () => {
+    document.documentElement.classList.toggle("is-still", still);
+    motionButtons.forEach((b) => (b.querySelector("span").textContent = still ? text.play : text.pause));
+    onStill.forEach((fn) => fn());
+  };
+  if (!calm) motionButtons.forEach((btn) => {
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      still = !still;
+      try { sessionStorage.setItem("still", still ? "1" : "0"); } catch {}
+      applyStill();
+    });
+  });
 
   /* ---------- Rol que se escribe solo ---------- */
   const typed = $("#typed");
   if (!calm) {
     const roles = typed.dataset.roles.split("|");
     const line = typed.parentElement;
-    let r = 0, n = roles[0].length, dir = -1;
+    let r = 0, n = roles[0].length, dir = -1, timer = 0;
     const tick = () => {
       line.classList.add("is-typing");
       n += dir;
@@ -94,9 +102,17 @@
       if (dir > 0 && roles[r][n - 1] === " ") wait += 60;
       if (dir > 0 && n === roles[r].length) { dir = -1; wait = 2800; line.classList.remove("is-typing"); }
       else if (n === 0) { dir = 1; r = (r + 1) % roles.length; wait = 380; }
-      setTimeout(tick, wait);
+      timer = setTimeout(tick, wait);
     };
-    setTimeout(tick, 3200);
+    timer = setTimeout(tick, 3200);
+    onStill.push(() => {
+      clearTimeout(timer);
+      if (!still) { timer = setTimeout(tick, 1200); return; }
+      typed.textContent = roles[r]; // queda el rol completo, no a medio escribir
+      n = roles[r].length;
+      dir = -1;
+      line.classList.remove("is-typing");
+    });
   }
 
   /* ---------- Frase que se enciende palabra por palabra ---------- */
@@ -206,11 +222,11 @@
     const wrap = (r) => { r.x = ((r.x % r.width) - r.width) % r.width; };
     let visible = false, heading = 1;
     spinRibbon = (dt) => {
-      push *= Math.exp(-dt * 3.2);
+      push = still ? 0 : push * Math.exp(-dt * 3.2);
       if (Math.abs(push) > 40) heading = Math.sign(push);
       rows.forEach((r) => {
         if (!r.drag) {
-          const cruise = r.dir * heading * (mouse.over ? 9 : 42);
+          const cruise = still ? 0 : r.dir * heading * (mouse.over ? 9 : 42);
           r.v += (cruise + r.dir * push - r.v) * ease(dt, r.free ? 1.8 : 4);
           if (Math.abs(r.v) < 60) r.free = false;
           r.x += r.v * dt;
@@ -272,6 +288,30 @@
     ribbon.addEventListener("pointercancel", drop);
   }
 
+  /* ---------- Recorrido de Pinar: una pasada cada vez que entra en pantalla ---------- */
+  if (!calm) new IntersectionObserver(([e]) => {
+    if (e.intersectionRatio >= 0.6) e.target.classList.add("is-playing");
+    else if (!e.isIntersecting) e.target.classList.remove("is-playing");
+  }, { threshold: [0, 0.6] }).observe($(".flow"));
+
+  /* ---------- Foco en las tarjetas apiladas ----------
+     Una tarjeta pegada arriba ya cuenta como visible para el navegador aunque otra la tape:
+     al llegar con el teclado hay que volver a donde se la ve entera. */
+  const stack = $("#stack");
+  stack.addEventListener("focusin", (e) => {
+    if (!e.target.matches(":focus-visible")) return;
+    requestAnimationFrame(() => {
+      const i = panels.findIndex((p) => p.el.contains(e.target));
+      const next = panels[i + 1]?.el;
+      const style = getComputedStyle(panels[i].el);
+      if (!next || style.position !== "sticky") return;
+      if (next.getBoundingClientRect().top >= e.target.getBoundingClientRect().bottom + 8) return;
+      const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
+      const before = panels.slice(0, i).reduce((sum, p) => sum + p.el.offsetHeight + gap, 0);
+      scrollTo({ top: scrollY + stack.getBoundingClientRect().top + before - parseFloat(style.top), behavior: "instant" });
+    });
+  });
+
   let queued = false, lastY = scrollY;
   addEventListener("scroll", () => {
     push = Math.max(-700, Math.min(700, push + (scrollY - lastY) * 1.6));
@@ -320,15 +360,6 @@
     }, { passive: true });
     document.documentElement.addEventListener("pointerleave", () => { awake = false; glow.classList.remove("is-on"); });
 
-    $$(".panel__card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        const scale = r.width / card.offsetWidth;
-        set(card, "--mx", `${(e.clientX - r.left) / scale}px`);
-        set(card, "--my", `${(e.clientY - r.top) / scale}px`);
-      });
-    });
-
     $$(".magnetic").forEach((el) => {
       const reach = el.offsetWidth > 260 ? 8 : 14;
       el.addEventListener("pointermove", (e) => {
@@ -339,15 +370,6 @@
       });
       el.addEventListener("pointerleave", () => (el.style.transform = ""));
     });
-
-    $$(".tilt").forEach((el) => {
-      const lean = (x, y) => { set(el, "--ry", `${x * 6}deg`); set(el, "--rx", `${y * -5}deg`); };
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        lean((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
-      });
-      el.addEventListener("pointerleave", () => lean(0, 0));
-    });
   }
 
   /* ---------- Sección activa ---------- */
@@ -355,13 +377,13 @@
   const langLink = $("#langLink");
   const navIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      const link = links.find((a) => a.getAttribute("href") === `#${e.target.id}`);
-      link.classList.toggle("is-active", e.isIntersecting);
+      const { id } = e.target;
+      links.find((a) => a.getAttribute("href") === `#${id}`)?.classList.toggle("is-active", e.isIntersecting);
+      // Al cambiar de idioma se sigue en la misma sección, esté o no en el menú
+      if (e.isIntersecting) langLink.hash = id === "inicio" ? "" : id;
     });
-    // Al cambiar de idioma se sigue en la misma sección
-    langLink.hash = links.find((a) => a.classList.contains("is-active"))?.hash ?? "";
   }, { rootMargin: "-45% 0px -54% 0px" });
-  links.forEach((a) => navIO.observe($(a.getAttribute("href"))));
+  $$("main > section[id]").forEach((el) => navIO.observe(el));
 
   /* ---------- Menú del celular ---------- */
   const toggle = $("#navToggle");
@@ -381,18 +403,19 @@
 
   /* ---------- Copiar email ---------- */
   const emailBtn = $("#emailCopy");
-  const hint = $("#emailHint");
-  const hintLabel = hint.textContent;
+  const emailStatus = $("#emailStatus");
+  const copyLabel = emailBtn.textContent;
   emailBtn.addEventListener("click", async () => {
     const email = emailBtn.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
-      hint.textContent = text.copied;
+      emailBtn.textContent = emailStatus.textContent = text.copied;
     } catch {
       location.href = `mailto:${email}`;
     }
-    setTimeout(() => (hint.textContent = hintLabel), 2000);
+    setTimeout(() => { emailBtn.textContent = copyLabel; emailStatus.textContent = ""; }, 2000);
   });
 
+  if (still) applyStill();
   $("#year").textContent = new Date().getFullYear();
 })();
