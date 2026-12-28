@@ -221,10 +221,10 @@ svg.fill { fill: currentColor; stroke: none; }
 .panel--pinar .panel__card { --tex: var(--tx-maple); --ink: rgb(200 242 93 / .075); --panel: #1c2413; --panel-muted: #b3bca3; }
 /* Recorrido del sistema: la luz pasa una vez de un módulo al siguiente, en menos de 5 s, cada vez que entra en pantalla */
 .panel__media { align-self: center; container-type: inline-size; }
-.flow { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: -54px 40px 0 -28px; }
+.flow { --node: #2b361b; --wire: #55663a; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: -54px 40px 0 -28px; }
 .flow li {
   position: relative; display: grid; align-items: center; min-height: 68px; padding: 8px 14px; border-radius: 12px;
-  background: #2b361b; box-shadow: 0 14px 30px rgb(0 0 0 / .35); font: 600 .98rem/1.2 var(--f-display);
+  background: var(--node); box-shadow: 0 14px 30px rgb(0 0 0 / .35); font: 600 .98rem/1.2 var(--f-display);
 }
 @container (max-width: 680px) { /* casillas angostas: letra y aire más chicos para que entre "Producción" */
   .flow li { padding: 8px; font-size: clamp(.7rem, 2.35cqi, .98rem); }
@@ -236,12 +236,12 @@ svg.fill { fill: currentColor; stroke: none; }
 .flow li:nth-child(5) { --n: 4; }
 .flow li:not(:last-child)::after {
   content: ""; position: absolute; width: 18px; height: 3px; left: 100%; top: calc(50% - 1.5px);
-  background: #55663a linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0 100%;
+  background: var(--wire) linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0 100%;
 }
 .flow.is-playing li { animation: flow-node 7.5s linear, flow-ink 7.5s step-end; animation-delay: calc(var(--n) * .7s); }
 .flow.is-playing li:not(:last-child)::after { animation: flow-line 7.5s; animation-delay: calc(var(--n) * .7s + .35s); }
 @keyframes flow-node {
-  0%, 26%, 100% { background: #2b361b; }
+  0%, 26%, 100% { background: var(--node); }
   7%, 13% { background: var(--accent); }
 }
 @keyframes flow-ink { /* la letra cambia de golpe, justo cuando el fondo ya la deja leer */
@@ -273,6 +273,8 @@ svg.fill { fill: currentColor; stroke: none; }
 }
 
 .panel--justicia .panel__card { --tex: var(--tx-guilloche); --ink: rgb(240 170 135 / .09); --panel: #2b1e1b; --panel-muted: #c9b4ae; }
+.panel--justicia .panel__text strong { font-weight: 600; color: var(--text); }
+.panel--justicia .flow { --node: #45302b; --wire: #7d5a50; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: -54px -28px 0 88px; }
 
 @media (min-width: 61.3125em) and (min-height: 41.25em) and (prefers-reduced-motion: no-preference) {
   .stack { display: flex; flex-direction: column; gap: 14vh; }
@@ -291,6 +293,10 @@ svg.fill { fill: currentColor; stroke: none; }
   .panel--justicia .panel__text { order: 1; padding-inline: 0 56px; }
   .panel--justicia .panel__screen { padding-left: 48px; translate: calc(var(--v, 1) * 120px - 120px) 0; }
   .panel--justicia .panel__screen img { width: 100%; }
+}
+@media (min-width: 61.3125em) and (max-height: 47em) { /* pantallas bajas: que el texto entre en la tarjeta */
+  .panel--justicia .panel__text { padding-block: 24px; }
+  .panel--justicia .panel__text p { margin-top: 12px; }
 }
 
 .others__title { margin-top: 112px; font-size: 1.6rem; }
@@ -450,6 +456,7 @@ svg.fill { fill: currentColor; stroke: none; }
   .panel__card { border-radius: 24px; }
   .panel__text { padding: 32px 24px; }
   .flow { grid-template-columns: minmax(0, 1fr); gap: 12px; margin: -12px 24px 28px; }
+  .panel--justicia .flow { grid-template-columns: minmax(0, 1fr); margin: -12px 24px 28px; }
   .flow li { min-height: 46px; padding: 8px 14px; font-size: .98rem; box-shadow: none; }
   .flow li:not(:last-child)::after { width: 12px; left: 24px; top: calc(100% + 4.5px); rotate: 90deg; }
   .nav__lang-full { display: none; }

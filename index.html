@@ -187,6 +187,29 @@
             </div>
           </div>
         </article>
+        <article class="panel panel--justicia">
+          <div class="panel__card">
+            <div class="panel__text">
+              <h3>JusticIA</h3>
+              <p class="panel__meta">Trabajo final, equipo de 3, código privado</p>
+              <p>Buscador de jurisprudencia laboral de Tucumán con <strong>RAG</strong>: el abogado describe el caso con sus palabras y la <strong>IA</strong> encuentra los fallos por su significado.</p>
+              <p>Después arma la cita para el escrito, solo con pasajes textuales del fallo, para no inventar jurisprudencia.</p>
+              <p>También calcula liquidaciones con reglas fijas, sin IA.</p>
+              <p class="tech">RAG con OpenAI y pgvector, PostgreSQL, React, Express y Mercado Pago</p>
+            </div>
+            <div class="panel__media">
+              <figure class="panel__screen">
+                <img src="assets/projects/justicia.webp" alt="JusticIA: calculadora de liquidaciones con el total, su composición y los datos de un caso ficticio" loading="lazy" decoding="async" width="1600" height="1000" />
+              </figure>
+              <ol class="flow" aria-label="Recorrido de la búsqueda con RAG">
+                <li>Consulta</li>
+                <li>Búsqueda por significado</li>
+                <li>Fallos más cercanos</li>
+                <li>Cita textual</li>
+              </ol>
+            </div>
+          </div>
+        </article>
         <article class="panel panel--carto">
           <div class="panel__card">
             <div class="panel__text">
@@ -233,20 +256,6 @@
             </div>
             <figure class="panel__screen">
               <img src="assets/projects/gestion-comercial.jpg" alt="Gestión comercial: tablero de inicio con ventas del día, del mes, saldo en cuenta corriente y gráficos" loading="lazy" decoding="async" width="1600" height="1000" />
-            </figure>
-          </div>
-        </article>
-        <article class="panel panel--justicia">
-          <div class="panel__card">
-            <div class="panel__text">
-              <h3>JusticIA</h3>
-              <p class="panel__meta">Trabajo final, equipo de 3, código privado</p>
-              <p>Plataforma para abogados laboralistas de Tucumán: permite investigar sentencias con fuentes verificables y calcular liquidaciones explicables, con historial de resultados. Los importes salen de reglas de cálculo fijas, no de la IA.</p>
-              <p>Incluye suscripciones con Mercado Pago y acceso separado por estudio.</p>
-              <p class="tech">React, Express, PostgreSQL + pgvector, OpenAI y Mercado Pago</p>
-            </div>
-            <figure class="panel__screen">
-              <img src="assets/projects/justicia.webp" alt="JusticIA: calculadora de liquidaciones con el total, su composición y los datos de un caso ficticio" loading="lazy" decoding="async" width="1600" height="1000" />
             </figure>
           </div>
         </article>
@@ -322,7 +331,7 @@
         <div class="row"><dt>Mobile y escritorio</dt><dd><strong>React Native, Expo</strong>, Electron</dd></div>
         <div class="row"><dt>Testing y calidad</dt><dd><strong>Vitest, Playwright, GitHub Actions</strong>, Testing Library, ESLint</dd></div>
         <div class="row"><dt>Cloud y herramientas</dt><dd><strong>AWS, DynamoDB, Cloudflare, Git, Scrum</strong>, Vercel</dd></div>
-        <div class="row"><dt>Inteligencia artificial</dt><dd><strong>Claude Code, Codex, OpenAI API</strong>, Antigravity</dd></div>
+        <div class="row"><dt>Inteligencia artificial</dt><dd><strong>Claude Code, Codex, OpenAI API, RAG con pgvector</strong>, Antigravity</dd></div>
         <div class="row"><dt>Idiomas</dt><dd><strong>Español nativo, inglés fluido</strong></dd></div>
       </dl>
     </section>

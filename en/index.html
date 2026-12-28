@@ -189,6 +189,29 @@
             </div>
           </div>
         </article>
+        <article class="panel panel--justicia">
+          <div class="panel__card">
+            <div class="panel__text">
+              <h3>JusticIA</h3>
+              <p class="panel__meta">Final project, team of 3, private code</p>
+              <p>Employment case law search for Tucumán, built with <strong>RAG</strong>: lawyers describe the case in their own words and the <strong>AI</strong> finds rulings by meaning.</p>
+              <p>It then drafts the citation using only passages copied word for word from the ruling, so it doesn’t make up case law.</p>
+              <p>It also calculates employment claims with fixed rules, not AI.</p>
+              <p class="tech">RAG with OpenAI and pgvector, PostgreSQL, React, Express and Mercado Pago</p>
+            </div>
+            <div class="panel__media">
+              <figure class="panel__screen">
+                <img src="../assets/projects/justicia.webp" alt="JusticIA: employment claim calculator in Spanish with the total, its breakdown and the details of a fictional case" loading="lazy" decoding="async" width="1600" height="1000" />
+              </figure>
+              <ol class="flow" aria-label="How the RAG search works">
+                <li>Question</li>
+                <li>Search by meaning</li>
+                <li>Closest rulings</li>
+                <li>Verbatim citation</li>
+              </ol>
+            </div>
+          </div>
+        </article>
         <article class="panel panel--carto">
           <div class="panel__card">
             <div class="panel__text">
@@ -235,20 +258,6 @@
             </div>
             <figure class="panel__screen">
               <img src="../assets/projects/gestion-comercial.jpg" alt="Gestión comercial: home dashboard in Spanish with sales for the day and month, customer credit balance and charts" loading="lazy" decoding="async" width="1600" height="1000" />
-            </figure>
-          </div>
-        </article>
-        <article class="panel panel--justicia">
-          <div class="panel__card">
-            <div class="panel__text">
-              <h3>JusticIA</h3>
-              <p class="panel__meta">Final project, team of 3, private code</p>
-              <p>Platform for employment lawyers in Tucumán: research court rulings with verifiable sources and calculate employment claims with an explained breakdown and a history of results. Amounts come from fixed calculation rules, not from the AI.</p>
-              <p>Includes subscriptions through Mercado Pago and separate access for each law firm.</p>
-              <p class="tech">React, Express, PostgreSQL + pgvector, OpenAI and Mercado Pago</p>
-            </div>
-            <figure class="panel__screen">
-              <img src="../assets/projects/justicia.webp" alt="JusticIA: employment claim calculator in Spanish with the total, its breakdown and the details of a fictional case" loading="lazy" decoding="async" width="1600" height="1000" />
             </figure>
           </div>
         </article>
@@ -324,7 +333,7 @@
         <div class="row"><dt>Mobile and desktop</dt><dd><strong>React Native, Expo</strong>, Electron</dd></div>
         <div class="row"><dt>Testing and quality</dt><dd><strong>Vitest, Playwright, GitHub Actions</strong>, Testing Library, ESLint</dd></div>
         <div class="row"><dt>Cloud and tools</dt><dd><strong>AWS, DynamoDB, Cloudflare, Git, Scrum</strong>, Vercel</dd></div>
-        <div class="row"><dt>Artificial intelligence</dt><dd><strong>Claude Code, Codex, OpenAI API</strong>, Antigravity</dd></div>
+        <div class="row"><dt>Artificial intelligence</dt><dd><strong>Claude Code, Codex, OpenAI API, RAG with pgvector</strong>, Antigravity</dd></div>
         <div class="row"><dt>Languages</dt><dd><strong>Native Spanish, fluent English</strong></dd></div>
       </dl>
     </section>

@@ -288,11 +288,14 @@
     ribbon.addEventListener("pointercancel", drop);
   }
 
-  /* ---------- Recorrido de Pinar: una pasada cada vez que entra en pantalla ---------- */
-  if (!calm) new IntersectionObserver(([e]) => {
-    if (e.intersectionRatio >= 0.6) e.target.classList.add("is-playing");
-    else if (!e.isIntersecting) e.target.classList.remove("is-playing");
-  }, { threshold: [0, 0.6] }).observe($(".flow"));
+  /* ---------- Recorridos de Pinar y JusticIA: una pasada cada vez que entran en pantalla ---------- */
+  if (!calm) {
+    const flows = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.intersectionRatio >= 0.6) e.target.classList.add("is-playing");
+      else if (!e.isIntersecting) e.target.classList.remove("is-playing");
+    }), { threshold: [0, 0.6] });
+    $$(".flow").forEach((el) => flows.observe(el));
+  }
 
   /* ---------- Foco en las tarjetas apiladas ----------
      Una tarjeta pegada arriba ya cuenta como visible para el navegador aunque otra la tape:
